@@ -1,0 +1,416 @@
+<!DOCTYPE html><html class="dark" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Mohit Gehlot - Developer Portfolio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-container": "#4d8eff",
+                    "primary-fixed": "#d8e2ff",
+                    "on-primary-fixed-variant": "#004395",
+                    "on-primary": "#002e6a",
+                    "tertiary": "#ffb786",
+                    "surface-container-highest": "#32353c",
+                    "tertiary-fixed-dim": "#ffb786",
+                    "on-secondary-fixed": "#23005c",
+                    "on-primary-container": "#00285d",
+                    "surface": "#10131a",
+                    "on-surface-variant": "#c2c6d6",
+                    "primary-fixed-dim": "#adc6ff",
+                    "surface-dim": "#10131a",
+                    "on-tertiary-container": "#461f00",
+                    "on-surface": "#e1e2ec",
+                    "surface-container-low": "#191b23",
+                    "surface-container-lowest": "#0b0e15",
+                    "inverse-primary": "#005ac2",
+                    "outline": "#8c909f",
+                    "primary": "#adc6ff",
+                    "secondary-fixed": "#e9ddff",
+                    "secondary-container": "#571bc1",
+                    "surface-variant": "#32353c",
+                    "surface-container": "#1d2027",
+                    "on-error-container": "#ffdad6",
+                    "on-secondary-fixed-variant": "#5516be",
+                    "surface-container-high": "#272a31",
+                    "outline-variant": "#424754",
+                    "tertiary-container": "#df7412",
+                    "surface-tint": "#adc6ff",
+                    "error": "#ffb4ab",
+                    "on-secondary-container": "#c4abff",
+                    "inverse-surface": "#e1e2ec",
+                    "on-tertiary-fixed": "#311400",
+                    "background": "#10131a",
+                    "on-tertiary-fixed-variant": "#723600",
+                    "error-container": "#93000a",
+                    "on-error": "#690005",
+                    "inverse-on-surface": "#2e3038",
+                    "on-primary-fixed": "#001a42",
+                    "on-background": "#e1e2ec",
+                    "secondary": "#d0bcff",
+                    "tertiary-fixed": "#ffdcc6",
+                    "on-tertiary": "#502400",
+                    "surface-bright": "#363941",
+                    "on-secondary": "#3c0091",
+                    "secondary-fixed-dim": "#d0bcff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "card-padding": "32px",
+                    "section-gap-mobile": "64px",
+                    "unit": "8px",
+                    "section-gap-desktop": "120px",
+                    "gutter": "24px",
+                    "container-max": "1200px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Geist"],
+                    "display-lg": ["Geist"],
+                    "body-md": ["Geist"],
+                    "display-lg-mobile": ["Geist"],
+                    "body-lg": ["Geist"],
+                    "code-block": ["JetBrains Mono"],
+                    "label-sm": ["JetBrains Mono"]
+            },
+            "fontSize": {
+                    "headline-md": ["32px", {"lineHeight": "1.3", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                    "display-lg-mobile": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                    "code-block": ["14px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-sm": ["13px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500"}]
+            },
+            "animation": {
+                "fade-in-up": "fadeInUp 0.8s ease-out forwards",
+            },
+            "keyframes": {
+                fadeInUp: {
+                    "0%": { opacity: "0", transform: "translateY(20px)" },
+                    "100%": { opacity: "1", transform: "translateY(0)" }
+                }
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body { background-color: #0A0A0B; color: #e1e2ec; }
+        .glass-nav { background: rgba(10, 10, 11, 0.7); backdrop-filter: blur(12px); border-bottom: 1px solid #262629; }
+        .surface-card { background-color: #161618; border: 1px solid #262629; }
+        .surface-card:hover { border-color: #424754; box-shadow: 0 0 20px 0 rgba(173, 198, 255, 0.05); }
+        .timeline-line::before { content: ''; position: absolute; left: 1.25rem; top: 0; bottom: 0; width: 2px; background-color: rgba(66, 71, 84, 0.5); z-index: 0; }
+        @media (min-width: 768px) {
+            .timeline-line::before { left: 50%; transform: translateX(-50%); }
+        }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- 1. Navbar -->
+<header class="fixed top-0 w-full z-50 glass-nav">
+<div class="flex justify-between items-center px-gutter py-4 max-w-container-max mx-auto border-b border-outline-variant/30">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">terminal</span>
+<span class="font-headline-md text-headline-md font-bold tracking-tighter text-on-surface">Mohit Gehlot</span>
+</div>
+<nav class="hidden md:flex gap-6 items-center">
+<a class="text-primary font-bold border-b-2 border-primary pb-1" href="#home">Home</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors hover:bg-primary/10 transition-all duration-300 px-2 py-1 rounded" href="#about">About</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors hover:bg-primary/10 transition-all duration-300 px-2 py-1 rounded" href="#skills">Skills</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors hover:bg-primary/10 transition-all duration-300 px-2 py-1 rounded" href="#projects">Projects</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors hover:bg-primary/10 transition-all duration-300 px-2 py-1 rounded" href="#certifications">Certifications</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors hover:bg-primary/10 transition-all duration-300 px-2 py-1 rounded" href="#education">Education</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors hover:bg-primary/10 transition-all duration-300 px-2 py-1 rounded" href="#contact">Contact</a>
+</nav>
+<button class="md:hidden text-on-surface">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</header>
+<main class="pt-[100px] px-gutter md:px-0">
+<!-- 2. Hero Section -->
+<section class="max-w-container-max mx-auto py-section-gap-mobile md:py-section-gap-desktop flex flex-col-reverse md:flex-row items-center gap-12 md:gap-24" id="home">
+<div class="flex-1 space-y-6 text-center md:text-left flex flex-col items-center md:items-start animate-fade-in-up">
+<div class="inline-flex items-center gap-2 bg-surface-container px-3 py-1.5 rounded-full border border-outline-variant/50">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">B.Tech CSE (AI/ML) • Student Developer</span>
+</div>
+<h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-on-surface">
+                    Hi, I'm <span class="text-primary">Mohit Gehlot</span>
+</h1>
+<h2 class="font-headline-md text-headline-md text-on-surface-variant">Computer Science &amp; Engineering (AI/ML) Student</h2>
+<p class="font-body-lg text-body-lg text-outline max-w-xl">
+                    I'm a Computer Science student building my skills in programming, problem-solving, web technologies, and AI/ML while developing practical projects and continuously learning new technologies.
+                </p>
+<div class="flex flex-wrap justify-center md:justify-start gap-4 pt-4">
+<a class="bg-primary text-on-primary font-label-sm text-label-sm px-6 py-3 rounded hover:bg-primary-container hover:shadow-[0_0_15px_rgba(173,198,255,0.4)] transition-all duration-300 flex items-center gap-2 group" href="#projects">View My Projects <span class="group-hover:translate-x-1 transition-transform">→</span></a>
+<a class="bg-transparent border border-outline-variant text-on-surface font-label-sm text-label-sm px-6 py-3 rounded hover:bg-surface-container hover:border-primary/50 transition-all duration-300 flex items-center gap-2 group" href="#contact">Get In Touch <span class="group-hover:translate-x-1 transition-transform">→</span></a>
+</div>
+</div>
+<div class="w-full max-w-[280px] md:max-w-[420px] flex-shrink-0 animate-fade-in-up md:animate-[fadeInUp_0.8s_ease-out_0.2s_forwards] opacity-0" style="animation-fill-mode: forwards;">
+<div class="relative group">
+<div class="absolute -inset-1 bg-gradient-to-r from-primary to-secondary-container rounded-full blur opacity-30 group-hover:opacity-60 transition duration-1000 group-hover:duration-200"></div>
+<div class="relative flex items-center justify-center aspect-square bg-surface-container rounded-full border border-primary/30 overflow-hidden shadow-2xl"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwDB_9VRBaigafQ-LHUb3F_AkOgxwXqV71KwQFcjT6Ltef-LK6lSyZ4iDXv2pg7nvCo_JTTxDISCK6EU3Wbq9MhOFoyx4Vgzu-n5D4QjQsx7b3kfvgzAt5QNklUtQb2diA8fgHnXhi-3yyzpDMx0xqAZTJZgTBLeTn3B1glW7G5D-ys1nbqWYYuYRMcKXLtxFjEOgv4uWYFqO6UrGfSjlDr1OqeucmmBNOIi_wn45jukTo4fd2sN4Jc_UYE8eUVz2K" alt="Mohit Gehlot" class="w-full h-full object-cover rounded-full"></div>
+</div>
+<div class="text-center mt-4">
+<p class="font-label-sm text-sm text-primary-fixed-dim">Mohit Gehlot | CSE (AI/ML) Student</p>
+</div>
+</div>
+</section>
+<!-- 3. About Me -->
+<section class="max-w-container-max mx-auto py-section-gap-mobile md:py-section-gap-desktop" id="about">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-8">About Me</h2>
+<div class="grid md:grid-cols-2 gap-8">
+<div class="space-y-4 font-body-lg text-body-lg text-on-surface-variant">
+<p class="">I am a dedicated B.Tech student specializing in Computer Science and Engineering with a focus on Artificial Intelligence and Machine Learning at Lovely Professional University.</p>
+<p class="">My technical journey involves a deep dive into languages like Python, C, C++, SQL, along with web fundamentals in HTML and CSS. I am driven by the desire to translate complex logic into efficient, functional software.</p>
+</div>
+<div class="surface-card p-card-padding rounded-lg">
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary text-3xl">school</span>
+<div>
+<h3 class="font-body-lg text-body-lg text-on-surface font-semibold">Lovely Professional University (LPU)</h3>
+<p class="font-body-md text-body-md text-outline">B.Tech CSE (AI/ML)</p>
+<p class="font-label-sm text-label-sm text-outline-variant mt-2">Aug 2025 – Present</p>
+</div>
+</div>
+</div>
+</div>
+</section><section class="max-w-container-max mx-auto py-section-gap-mobile md:py-section-gap-desktop" id="skills">
+<div class="mb-12">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-2">Skills &amp; Technologies</h2>
+<p class="font-body-lg text-body-lg text-outline max-w-xl">Technologies and skills I’m currently developing and using in my projects.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
+<!-- Programming Languages -->
+<div class="surface-card p-6 rounded-lg border border-outline-variant/20 transition-all duration-300 hover:-translate-y-1 hover:border-outline-variant/50">
+<div class="flex items-start gap-4 mb-4">
+<div class="p-2 rounded bg-primary/10 text-primary">
+<span class="material-symbols-outlined">code</span>
+</div>
+<div>
+<h3 class="font-body-lg text-body-lg text-on-surface font-semibold">Programming Languages</h3>
+<p class="font-body-md text-body-md text-outline">Building strong programming and problem-solving fundamentals.</p>
+</div>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 rounded-full bg-surface-container text-label-sm font-label-sm text-on-surface-variant border border-outline-variant/20">Python</span>
+<span class="px-3 py-1 rounded-full bg-surface-container text-label-sm font-label-sm text-on-surface-variant border border-outline-variant/20">C</span>
+<span class="px-3 py-1 rounded-full bg-surface-container text-label-sm font-label-sm text-on-surface-variant border border-outline-variant/20">C++</span>
+<span class="px-3 py-1 rounded-full bg-surface-container text-label-sm font-label-sm text-on-surface-variant border border-outline-variant/20">SQL</span>
+</div>
+</div>
+<!-- Web Technologies -->
+<div class="surface-card p-6 rounded-lg border border-outline-variant/20 transition-all duration-300 hover:-translate-y-1 hover:border-outline-variant/50">
+<div class="flex items-start gap-4 mb-4">
+<div class="p-2 rounded bg-primary/10 text-primary">
+<span class="material-symbols-outlined">language</span>
+</div>
+<div>
+<h3 class="font-body-lg text-body-lg text-on-surface font-semibold">Web Technologies</h3>
+<p class="font-body-md text-body-md text-outline">Developing foundational skills for creating web interfaces.</p>
+</div>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 rounded-full bg-surface-container text-label-sm font-label-sm text-on-surface-variant border border-outline-variant/20">HTML</span>
+<span class="px-3 py-1 rounded-full bg-surface-container text-label-sm font-label-sm text-on-surface-variant border border-outline-variant/20">CSS</span>
+</div>
+</div>
+<!-- Tools & Platforms -->
+<div class="surface-card p-6 rounded-lg border border-outline-variant/20 transition-all duration-300 hover:-translate-y-1 hover:border-outline-variant/50">
+<div class="flex items-start gap-4 mb-4">
+<div class="p-2 rounded bg-primary/10 text-primary">
+<span class="material-symbols-outlined">inventory_2</span>
+</div>
+<div>
+<h3 class="font-body-lg text-body-lg text-on-surface font-semibold">Tools &amp; Platforms</h3>
+<p class="font-body-md text-body-md text-outline">Using modern tools and platforms for development and design.</p>
+</div>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 rounded-full bg-surface-container text-label-sm font-label-sm text-on-surface-variant border border-outline-variant/20">Visual Studio Code</span>
+<span class="px-3 py-1 rounded-full bg-surface-container text-label-sm font-label-sm text-on-surface-variant border border-outline-variant/20">Figma</span>
+<span class="px-3 py-1 rounded-full bg-surface-container text-label-sm font-label-sm text-on-surface-variant border border-outline-variant/20">GitHub</span>
+<span class="px-3 py-1 rounded-full bg-surface-container text-label-sm font-label-sm text-on-surface-variant border border-outline-variant/20">Antigravity</span>
+</div>
+</div>
+<!-- Soft Skills -->
+<div class="surface-card p-6 rounded-lg border border-outline-variant/20 transition-all duration-300 hover:-translate-y-1 hover:border-outline-variant/50">
+<div class="flex items-start gap-4 mb-4">
+<div class="p-2 rounded bg-primary/10 text-primary">
+<span class="material-symbols-outlined">groups</span>
+</div>
+<div>
+<h3 class="font-body-lg text-body-lg text-on-surface font-semibold">Soft Skills</h3>
+<p class="font-body-md text-body-md text-outline">Focused on problem-solving, teamwork, and adaptability.</p>
+</div>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 rounded-full bg-surface-container text-label-sm font-label-sm text-on-surface-variant border border-outline-variant/20">Problem-Solving</span>
+<span class="px-3 py-1 rounded-full bg-surface-container text-label-sm font-label-sm text-on-surface-variant border border-outline-variant/20">Team Player</span>
+<span class="px-3 py-1 rounded-full bg-surface-container text-label-sm font-label-sm text-on-surface-variant border border-outline-variant/20">Adaptability</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. Featured Projects -->
+<section class="max-w-container-max mx-auto py-section-gap-mobile md:py-section-gap-desktop" id="projects">
+<div class="mb-12">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-2">Featured Projects</h2>
+<p class="font-body-lg text-body-lg text-outline max-w-xl">A selection of projects where I apply programming and technical concepts to build practical solutions.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Project 01 (Flagship) -->
+<div class="surface-card rounded-lg overflow-hidden border border-outline-variant/20 transition-all duration-300 hover:border-outline-variant/50 hover:-translate-y-1 flex flex-col">
+<div class="aspect-video w-full">
+<img alt="IoT Accident Detection &amp; Driver Safety System" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVjMeG_pi7MpIFkpR4HlADs2zGil-NyT8o8S5jn3OyeRMeXAmyq0IteUeStgVKwB2GXB7S3ZS1rmXShMlKs9pdvbHb1c6Gt_VUXicjdnqiXD0FQ1fiBoIzkzZnjE6vr2xpM_mVwmUbhbQI6yOcM7HCa8FwnIyg_VXGLtbSoBEafUVI0GUE_wo54V-v3XgH0ksF_0HQXiKwqXB4Jg002UJqH_235jvAlzu3jdi6ZldCsWdvcG7Uyyw">
+</div>
+<div class="p-6 md:p-8 flex flex-col flex-1">
+<div class="text-primary font-label-sm text-label-sm uppercase tracking-wider mb-2">IoT / Embedded Systems</div>
+<h3 class="font-headline-md text-2xl text-on-surface font-bold mb-2">IoT Accident Detection &amp; Driver Safety System</h3>
+<div class="font-body-md text-body-md text-primary-fixed-dim mb-4">GPS–GSM Alerts &amp; Multi-Sensor Monitoring</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">An IoT-based Accident Detection and Driver Safety System using multiple sensors and microcontrollers to detect accidents, obstacles, drowsiness, and alcohol-related conditions while providing real-time alerts.</p>
+<div class="mb-6 mt-auto">
+<div class="font-label-sm text-label-sm text-on-surface mb-2">Technologies</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 rounded-full bg-surface-container text-label-sm font-label-sm text-on-surface-variant border border-outline-variant/20">Arduino</span>
+<span class="px-3 py-1 rounded-full bg-surface-container text-label-sm font-label-sm text-on-surface-variant border border-outline-variant/20">Sensors</span>
+<span class="px-3 py-1 rounded-full bg-surface-container text-label-sm font-label-sm text-on-surface-variant border border-outline-variant/20">GPS/GSM</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Project 02 -->
+<div class="surface-card rounded-lg overflow-hidden border border-outline-variant/20 transition-all duration-300 hover:border-outline-variant/50 hover:-translate-y-1 flex flex-col">
+<div class="aspect-video w-full">
+<img alt="Make KBC Game using C" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQu2tz8_RGmuKfmTTvFo5HZThNEzFoMUkeq6_WapHklaZQYotpoVRPR98Hh87EjwqmTIqYku28cmNQ1ZCT86WmnDHJ5lOb6Uvq2JDbkDCBZ1KWGDhBA4OApYcvTCQoJYkEBbgcp-IhHbALwyKVnjGiu-0VzAXjjBlpReStMrWpPYXcf9dIcZMrBBfq_DNLiNjD0RjkFXmdzYRJi8upkRAxKWfSPpJy69K-QvbMOSZunVXwBJYsNgA">
+</div>
+<div class="p-6 md:p-8 flex flex-col flex-1">
+<div class="text-primary font-label-sm text-label-sm uppercase tracking-wider mb-2">C / Game Development</div>
+<h3 class="font-headline-md text-2xl text-on-surface font-bold mb-4">Make KBC Game using C</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">A KBC-style multiple-choice question game developed in C with MCQ-based questions and a scoring system.</p>
+<div class="mb-6 mt-auto">
+<div class="font-label-sm text-label-sm text-on-surface mb-2">Technologies</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 rounded-full bg-surface-container text-label-sm font-label-sm text-on-surface-variant border border-outline-variant/20">C</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section><section class="max-w-container-max mx-auto py-section-gap-mobile md:py-section-gap-desktop" id="certifications"><div class="mb-12"><h2 class="font-headline-md text-headline-md text-on-surface mb-2">Certifications &amp; Learning</h2><p class="font-body-lg text-body-lg text-outline max-w-xl">Continuous learning and certifications that support my technical and professional development.</p></div><div class="flex overflow-x-auto gap-4 mb-8 pb-2 scrollbar-hide"><button class="px-4 py-2 rounded-full bg-primary text-on-primary font-label-sm text-label-sm whitespace-nowrap">All</button><button class="px-4 py-2 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant/20 font-label-sm text-label-sm whitespace-nowrap hover:border-primary transition-colors">Cyber Security</button><button class="px-4 py-2 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant/20 font-label-sm text-label-sm whitespace-nowrap hover:border-primary transition-colors">Programming</button><button class="px-4 py-2 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant/20 font-label-sm text-label-sm whitespace-nowrap hover:border-primary transition-colors">AI / ML</button><button class="px-4 py-2 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant/20 font-label-sm text-label-sm whitespace-nowrap hover:border-primary transition-colors">Professional Development</button></div><div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6"><div class="surface-card p-6 rounded-lg border border-outline-variant/20 transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 flex flex-col h-full"><div class="flex items-start justify-between mb-4"><div class="p-3 rounded bg-primary/10 text-primary"><span class="material-symbols-outlined">verified</span></div><span class="px-2 py-1 rounded bg-surface-container-high text-[10px] font-label-sm text-outline-variant uppercase tracking-wider">Date</span></div><h3 class="font-body-lg text-body-lg text-on-surface font-semibold mb-1">Cyber Security</h3><p class="font-body-md text-body-md text-outline mb-4">Issuing Organization</p><div class="mt-auto space-y-4"><div class="aspect-video bg-surface-container-lowest border border-outline-variant/10 rounded flex items-center justify-center text-outline-variant text-xs">Certificate Image/PDF Placeholder</div><button class="w-full py-2 rounded bg-primary/10 text-primary font-label-sm text-label-sm flex items-center justify-center gap-2 hover:bg-primary hover:text-on-primary transition-all"><span class="material-symbols-outlined text-sm">visibility</span> View Certificate</button></div></div><div class="surface-card p-6 rounded-lg border border-outline-variant/20 transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 flex flex-col h-full"><div class="flex items-start justify-between mb-4"><div class="p-3 rounded bg-primary/10 text-primary"><span class="material-symbols-outlined">database</span></div><span class="px-2 py-1 rounded bg-surface-container-high text-[10px] font-label-sm text-outline-variant uppercase tracking-wider">Date</span></div><h3 class="font-body-lg text-body-lg text-on-surface font-semibold mb-1">DBMS</h3><p class="font-body-md text-body-md text-outline mb-4">Issuing Organization</p><div class="mt-auto space-y-4"><div class="aspect-video bg-surface-container-lowest border border-outline-variant/10 rounded flex items-center justify-center text-outline-variant text-xs">Certificate Image/PDF Placeholder</div><button class="w-full py-2 rounded bg-primary/10 text-primary font-label-sm text-label-sm flex items-center justify-center gap-2 hover:bg-primary hover:text-on-primary transition-all"><span class="material-symbols-outlined text-sm">visibility</span> View Certificate</button></div></div><div class="surface-card p-6 rounded-lg border border-outline-variant/20 transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 flex flex-col h-full"><div class="flex items-start justify-between mb-4"><div class="p-3 rounded bg-primary/10 text-primary"><span class="material-symbols-outlined">psychology</span></div><span class="px-2 py-1 rounded bg-surface-container-high text-[10px] font-label-sm text-outline-variant uppercase tracking-wider">Date</span></div><h3 class="font-body-lg text-body-lg text-on-surface font-semibold mb-1">AI/ML</h3><p class="font-body-md text-body-md text-outline mb-4">Issuing Organization</p><div class="mt-auto space-y-4"><div class="aspect-video bg-surface-container-lowest border border-outline-variant/10 rounded flex items-center justify-center text-outline-variant text-xs">Certificate Image/PDF Placeholder</div><button class="w-full py-2 rounded bg-primary/10 text-primary font-label-sm text-label-sm flex items-center justify-center gap-2 hover:bg-primary hover:text-on-primary transition-all"><span class="material-symbols-outlined text-sm">visibility</span> View Certificate</button></div></div><div class="surface-card p-6 rounded-lg border border-outline-variant/20 transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 flex flex-col h-full"><div class="flex items-start justify-between mb-4"><div class="p-3 rounded bg-primary/10 text-primary"><span class="material-symbols-outlined">workspace_premium</span></div><span class="px-2 py-1 rounded bg-surface-container-high text-[10px] font-label-sm text-outline-variant uppercase tracking-wider">Date</span></div><h3 class="font-body-lg text-body-lg text-on-surface font-semibold mb-1">Other Certifications</h3><p class="font-body-md text-body-md text-outline mb-4">Issuing Organization</p><div class="mt-auto space-y-4"><div class="aspect-video bg-surface-container-lowest border border-outline-variant/10 rounded flex items-center justify-center text-outline-variant text-xs">Certificate Image/PDF Placeholder</div><button class="w-full py-2 rounded bg-primary/10 text-primary font-label-sm text-label-sm flex items-center justify-center gap-2 hover:bg-primary hover:text-on-primary transition-all"><span class="material-symbols-outlined text-sm">visibility</span> View Certificate</button></div></div></div></section>
+<!-- Education Section -->
+<section class="max-w-container-max mx-auto py-section-gap-mobile md:py-section-gap-desktop relative" id="education">
+<div class="mb-12 text-center md:text-left">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-2">Education</h2>
+<p class="font-body-lg text-body-lg text-outline max-w-xl mx-auto md:mx-0">My academic journey and the foundation behind my technical skills.</p>
+</div>
+<div class="relative timeline-line pt-4 pb-8">
+<!-- Milestone 1 -->
+<div class="relative flex flex-col md:flex-row items-start md:justify-center mb-12 w-full">
+<div class="absolute left-0 md:left-1/2 w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center z-10 transform md:-translate-x-1/2 shadow-[0_0_15px_rgba(173,198,255,0.4)] border border-primary/50">
+<span class="material-symbols-outlined text-primary text-xl">school</span>
+</div>
+<div class="w-full pl-16 md:pl-0 md:w-5/12 md:pr-12 md:text-right mt-1 md:mt-0 transition-transform duration-500 hover:-translate-y-1">
+<div class="surface-card p-6 md:p-8 rounded-xl border border-primary/30 shadow-[0_4px_20px_rgba(173,198,255,0.05)] relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-2xl -mr-10 -mt-10 transition-all duration-500 group-hover:bg-primary/10"></div>
+<div class="flex flex-col md:items-end mb-4">
+<span class="inline-block px-3 py-1 rounded-full bg-primary/10 text-primary font-label-sm text-[11px] uppercase tracking-wider mb-3 font-semibold border border-primary/20">Currently Studying</span>
+<h3 class="font-headline-md text-2xl md:text-3xl text-on-surface font-bold">Lovely Professional University</h3>
+<p class="font-body-md text-outline mt-1">Phagwara, Punjab</p>
+</div>
+<div class="space-y-2">
+<p class="font-body-lg text-on-surface-variant font-medium">Bachelor of Technology (B.Tech)</p>
+<p class="font-body-md text-primary-fixed-dim">Computer Science and Engineering (AI/ML)</p>
+<div class="flex items-center gap-2 mt-4 md:justify-end">
+<span class="material-symbols-outlined text-outline text-sm">calendar_month</span>
+<span class="font-label-sm text-outline">August 2025 – Present</span>
+</div>
+</div>
+</div>
+</div>
+<div class="hidden md:block md:w-5/12"></div>
+</div>
+<!-- Milestone 2 -->
+<div class="relative flex flex-col md:flex-row items-start md:justify-center mb-12 w-full">
+<div class="absolute left-0 md:left-1/2 w-10 h-10 bg-surface-container rounded-full flex items-center justify-center z-10 transform md:-translate-x-1/2 border border-outline-variant">
+<span class="material-symbols-outlined text-outline-variant text-xl">menu_book</span>
+</div>
+<div class="hidden md:block md:w-5/12"></div>
+<div class="w-full pl-16 md:pl-12 md:w-5/12 mt-1 md:mt-0 transition-transform duration-500 hover:-translate-y-1">
+<div class="surface-card p-6 rounded-lg border border-outline-variant/20 hover:border-outline-variant/50 transition-colors">
+<h3 class="font-body-lg text-xl text-on-surface font-semibold mb-1">Indigo Public Sr. Sec. School</h3>
+<p class="font-body-md text-outline mb-4">Jodhpur, Rajasthan</p>
+<div class="space-y-3">
+<p class="font-body-md text-on-surface-variant">Intermediate</p>
+<div class="flex flex-wrap gap-3 items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-outline text-sm">calendar_month</span>
+<span class="font-label-sm text-outline">July 2022 – April 2023</span>
+</div>
+<span class="px-3 py-1 rounded bg-surface-container-high text-on-surface font-label-sm text-xs border border-outline-variant/30">Percentage: 77%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Milestone 3 -->
+<div class="relative flex flex-col md:flex-row items-start md:justify-center w-full">
+<div class="absolute left-0 md:left-1/2 w-10 h-10 bg-surface-container rounded-full flex items-center justify-center z-10 transform md:-translate-x-1/2 border border-outline-variant">
+<span class="material-symbols-outlined text-outline-variant text-xl">menu_book</span>
+</div>
+<div class="w-full pl-16 md:pl-0 md:w-5/12 md:pr-12 md:text-right mt-1 md:mt-0 transition-transform duration-500 hover:-translate-y-1">
+<div class="surface-card p-6 rounded-lg border border-outline-variant/20 hover:border-outline-variant/50 transition-colors">
+<h3 class="font-body-lg text-xl text-on-surface font-semibold mb-1">Indigo Public Sr. Sec. School</h3>
+<p class="font-body-md text-outline mb-4">Jodhpur, Rajasthan</p>
+<div class="space-y-3 md:flex md:flex-col md:items-end">
+<p class="font-body-md text-on-surface-variant">Matriculation</p>
+<p class="font-body-sm text-outline-variant">Subjects: PCM</p>
+<div class="flex flex-wrap gap-3 items-center md:justify-end mt-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-outline text-sm">calendar_month</span>
+<span class="font-label-sm text-outline">July 2024 – April 2025</span>
+</div>
+<span class="px-3 py-1 rounded bg-surface-container-high text-on-surface font-label-sm text-xs border border-outline-variant/30">Percentage: 85%</span>
+</div>
+</div>
+</div>
+</div>
+<div class="hidden md:block md:w-5/12"></div>
+</div>
+</div>
+</section><section class="max-w-container-max mx-auto py-section-gap-mobile md:py-section-gap-desktop" id="contact"><div class="mb-12 text-center md:text-left"><h2 class="font-headline-md text-headline-md text-on-surface mb-2">Get In Touch</h2><p class="font-body-lg text-body-lg text-outline max-w-xl mx-auto md:mx-0">Have a project idea, opportunity, or simply want to connect? I'd love to hear from you.</p></div><div class="grid grid-cols-1 lg:grid-cols-2 gap-12"><div class="space-y-4"><!-- Email Card --><div class="surface-card p-6 rounded-lg border border-outline-variant/20 flex items-center justify-between group hover:border-primary/50 transition-all"><div class="flex items-center gap-4"><div class="p-3 rounded bg-primary/10 text-primary"><span class="material-symbols-outlined">mail</span></div><div><p class="text-xs text-outline uppercase tracking-widest">Email</p><p class="font-body-md text-on-surface">mggehlot2004@gmail.com</p></div></div><a class="px-4 py-2 rounded bg-primary/10 text-primary font-label-sm text-xs hover:bg-primary hover:text-on-primary transition-colors" href="mailto:mggehlot2004@gmail.com">Email Me</a></div><!-- Phone Card --><div class="surface-card p-6 rounded-lg border border-outline-variant/20 flex items-center justify-between group hover:border-primary/50 transition-all"><div class="flex items-center gap-4"><div class="p-3 rounded bg-primary/10 text-primary"><span class="material-symbols-outlined">call</span></div><div><p class="text-xs text-outline uppercase tracking-widest">Phone</p><p class="font-body-md text-on-surface">+91-7878316493</p></div></div><a class="px-4 py-2 rounded bg-primary/10 text-primary font-label-sm text-xs hover:bg-primary hover:text-on-primary transition-colors" href="tel:+917878316493">Call Me</a></div><!-- Socials Grid --><div class="grid grid-cols-2 sm:grid-cols-4 gap-4"><a class="surface-card p-4 rounded-lg border border-outline-variant/20 flex flex-col items-center gap-2 hover:border-primary/50 transition-all" href="https://github.com/mgMohitgehlot" target="_blank"><span class="material-symbols-outlined text-primary">terminal</span><span class="text-xs font-label-sm">GitHub</span></a><a class="surface-card p-4 rounded-lg border border-outline-variant/20 flex flex-col items-center gap-2 hover:border-primary/50 transition-all" href="https://www.linkedin.com/feed/" target="_blank"><span class="material-symbols-outlined text-primary">person</span><span class="text-xs font-label-sm">LinkedIn</span></a><a class="surface-card p-4 rounded-lg border border-outline-variant/20 flex flex-col items-center gap-2 hover:border-primary/50 transition-all" href="https://leetcode.com/u/Mohit_Gehlot/" target="_blank"><span class="material-symbols-outlined text-primary">code_blocks</span><span class="text-xs font-label-sm">LeetCode</span></a><a class="surface-card p-4 rounded-lg border border-outline-variant/20 flex flex-col items-center gap-2 hover:border-primary/50 transition-all" href="https://www.hackerrank.com/profile/mggehlot2004" target="_blank"><span class="material-symbols-outlined text-primary">code</span><span class="text-xs font-label-sm">HackerRank</span></a></div></div><div class="surface-card p-8 rounded-xl border border-outline-variant/20"><h3 class="font-headline-md text-2xl text-on-surface mb-6">Send a Message</h3><form class="space-y-4"><div class="space-y-1"><label class="text-xs font-label-sm text-outline uppercase tracking-wider">Full Name</label><input class="w-full bg-surface-container-low border border-outline-variant/30 rounded p-3 text-on-surface focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" placeholder="John Doe" required="" type="text"></div><div class="space-y-1"><label class="text-xs font-label-sm text-outline uppercase tracking-wider">Email Address</label><input class="w-full bg-surface-container-low border border-outline-variant/30 rounded p-3 text-on-surface focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" placeholder="john@example.com" required="" type="email"></div><div class="space-y-1"><label class="text-xs font-label-sm text-outline uppercase tracking-wider">Message</label><textarea class="w-full bg-surface-container-low border border-outline-variant/30 rounded p-3 text-on-surface focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" placeholder="How can I help you?" required="" rows="4"></textarea></div><button class="w-full bg-primary text-on-primary font-label-sm text-label-sm py-4 rounded hover:bg-primary-container transition-colors flex items-center justify-center gap-2" type="submit"><span class="material-symbols-outlined text-sm">send</span> Send Message</button></form></div></div><div class="mt-20 p-12 rounded-2xl bg-primary/5 border border-primary/20 text-center"><h3 class="font-headline-md text-on-surface mb-4">Let's Connect &amp; Build Something Together</h3><p class="font-body-lg text-outline max-w-2xl mx-auto mb-8">I'm always open to discussing new projects, creative ideas or opportunities to be part of your visions.</p><div class="flex flex-wrap justify-center gap-4"><a class="bg-primary text-on-primary font-label-sm text-label-sm px-8 py-4 rounded hover:bg-primary-container transition-colors" href="mailto:mggehlot2004@gmail.com">Email Me</a><a class="bg-transparent border border-outline-variant text-on-surface font-label-sm text-label-sm px-8 py-4 rounded hover:bg-surface-container transition-colors" href="https://github.com/mgMohitgehlot">View GitHub</a></div></div></section>
+</main>
+<!-- 11. Footer -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant/20 mt-section-gap-mobile md:mt-section-gap-desktop">
+<div class="w-full py-section-gap-mobile md:py-16 flex flex-col md:flex-row justify-between items-center gap-8 px-gutter max-w-container-max mx-auto">
+<div class="font-label-sm text-label-sm uppercase tracking-widest text-outline">
+                © 2024 Mohit Gehlot. Built with Precision.
+            </div>
+<nav class="flex flex-wrap gap-4 md:gap-6 justify-center">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:underline decoration-primary underline-offset-4 transition-colors focus:ring-2 focus:ring-primary outline-none" href="#home">Home</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:underline decoration-primary underline-offset-4 transition-colors focus:ring-2 focus:ring-primary outline-none" href="#about">About</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:underline decoration-primary underline-offset-4 transition-colors focus:ring-2 focus:ring-primary outline-none" href="#skills">Skills</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:underline decoration-primary underline-offset-4 transition-colors focus:ring-2 focus:ring-primary outline-none" href="#projects">Projects</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:underline decoration-primary underline-offset-4 transition-colors focus:ring-2 focus:ring-primary outline-none" href="#certifications">Certifications</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:underline decoration-primary underline-offset-4 transition-colors focus:ring-2 focus:ring-primary outline-none" href="#education">Education</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:underline decoration-primary underline-offset-4 transition-colors focus:ring-2 focus:ring-primary outline-none" href="#contact">Contact</a>
+</nav>
+</div>
+</footer>
+
+
+</body></html>
