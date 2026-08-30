@@ -692,6 +692,313 @@ function closePhoneModal() {
   }, 300);
 }
 
+// ==========================================
+// Curriculum Vitae (CV) Modal System
+// ==========================================
+
+let cvPaperMode = false;
+
+function openCvModal(e) {
+  if (e && e.preventDefault) e.preventDefault();
+
+  const modal = document.getElementById("cv-modal");
+  const modalBody = document.getElementById("cv-modal-body");
+  if (!modal || !modalBody) return;
+
+  const cv = PORTFOLIO_DATA.cv;
+  if (!cv) return;
+
+  modalBody.innerHTML = `
+    <!-- Top Action Control Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-6 border-b border-outline-variant/25">
+      <div class="flex items-center gap-2.5">
+        <div class="p-2 rounded-xl bg-primary/10 text-primary border border-primary/20">
+          <span class="material-symbols-outlined text-xl">description</span>
+        </div>
+        <div>
+          <h3 class="text-lg md:text-xl font-bold font-headline-md text-on-surface">Curriculum Vitae</h3>
+          <p class="text-xs font-label-sm text-outline uppercase tracking-wider">Mohit Gehlot • CSE (AI/ML)</p>
+        </div>
+      </div>
+
+      <!-- Quick Action Buttons -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="printCv()" class="px-3.5 py-2 rounded-lg bg-primary text-on-primary hover:bg-primary-bright text-xs font-label-sm font-semibold transition-all flex items-center gap-1.5 shadow-[0_0_15px_rgba(173,198,255,0.25)]" title="Print or Save as PDF">
+          <span class="material-symbols-outlined text-sm">print</span> Print / Save PDF
+        </button>
+        <a href="cv.html" target="_blank" class="px-3 py-2 rounded-lg bg-surface-container text-on-surface hover:text-primary hover:bg-surface-container-high border border-outline-variant/30 text-xs font-label-sm font-semibold transition-all flex items-center gap-1.5" title="Open Standalone CV in New Window">
+          <span class="material-symbols-outlined text-sm">open_in_new</span> Open Fullpage
+        </a>
+        <button onclick="copyCvPlainText()" class="px-3 py-2 rounded-lg bg-surface-container text-on-surface hover:text-primary hover:bg-surface-container-high border border-outline-variant/30 text-xs font-label-sm font-semibold transition-all flex items-center gap-1.5" title="Copy ATS Plain Text">
+          <span class="material-symbols-outlined text-sm">content_copy</span> Copy Text
+        </button>
+        <button onclick="toggleCvPaperMode()" id="cv-paper-mode-btn" class="px-3 py-2 rounded-lg bg-surface-container text-on-surface hover:text-primary hover:bg-surface-container-high border border-outline-variant/30 text-xs font-label-sm font-semibold transition-all flex items-center gap-1.5" title="Toggle Clean Paper / Obsidian Dark Theme">
+          <span class="material-symbols-outlined text-sm">palette</span> <span id="cv-theme-mode-text">${cvPaperMode ? 'Dark Theme' : 'Paper Sheet'}</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- CV Paper Document Container -->
+    <div id="cv-document-container" class="${cvPaperMode ? 'cv-paper-light' : 'cv-paper-dark'} p-6 sm:p-10 rounded-2xl border border-outline-variant/30 transition-all shadow-xl space-y-6">
+      
+      <!-- 1. CV Header -->
+      <div class="border-b-2 border-primary/40 pb-5">
+        <h1 class="text-3xl sm:text-4xl font-bold font-headline-md tracking-tight ${cvPaperMode ? 'text-slate-900' : 'text-primary glow-text'}">
+          ${cv.name}
+        </h1>
+
+        <!-- Contact Links Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-2 gap-x-4 mt-3 text-xs sm:text-sm font-body-md ${cvPaperMode ? 'text-slate-700' : 'text-on-surface-variant'}">
+          <div class="flex items-center gap-2">
+            <span class="font-semibold ${cvPaperMode ? 'text-slate-900' : 'text-on-surface'}">LinkedIn:</span>
+            <a href="${cv.linkedin.url}" target="_blank" class="text-primary hover:underline truncate">${cv.linkedin.text}</a>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="font-semibold ${cvPaperMode ? 'text-slate-900' : 'text-on-surface'}">Email:</span>
+            <a href="mailto:${cv.email}" onclick="openEmailModal(event)" class="text-primary hover:underline truncate">${cv.email}</a>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="font-semibold ${cvPaperMode ? 'text-slate-900' : 'text-on-surface'}">Github:</span>
+            <a href="${cv.github.url}" target="_blank" class="text-primary hover:underline truncate">${cv.github.text}</a>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="font-semibold ${cvPaperMode ? 'text-slate-900' : 'text-on-surface'}">Mobile:</span>
+            <a href="tel:${cv.phone}" onclick="openPhoneModal(event)" class="text-primary hover:underline">${cv.phone}</a>
+          </div>
+          <div class="sm:col-span-2 flex items-center gap-2">
+            <span class="font-semibold ${cvPaperMode ? 'text-slate-900' : 'text-on-surface'}">Hacker Rank:</span>
+            <a href="${cv.hackerrank.url}" target="_blank" class="text-primary hover:underline truncate">${cv.hackerrank.text}</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. SKILLS Section -->
+      <div>
+        <div class="flex items-center gap-2 border-b border-outline-variant/30 pb-1.5 mb-3">
+          <span class="material-symbols-outlined text-primary text-lg">code</span>
+          <h2 class="text-base sm:text-lg font-bold font-headline-md uppercase tracking-wider ${cvPaperMode ? 'text-slate-900' : 'text-on-surface'}">Skills</h2>
+        </div>
+        <div class="space-y-2 text-xs sm:text-sm font-body-md ${cvPaperMode ? 'text-slate-800' : 'text-on-surface-variant'}">
+          <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2">
+            <span class="font-bold sm:min-w-[140px] ${cvPaperMode ? 'text-slate-900' : 'text-on-surface'}">Languages:</span>
+            <span class="font-mono text-xs sm:text-sm ${cvPaperMode ? 'text-blue-800' : 'text-primary'}">${cv.skills.languages}</span>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2">
+            <span class="font-bold sm:min-w-[140px] ${cvPaperMode ? 'text-slate-900' : 'text-on-surface'}">Web Technologies:</span>
+            <span class="${cvPaperMode ? 'text-slate-800' : 'text-on-surface'}">${cv.skills.web}</span>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2">
+            <span class="font-bold sm:min-w-[140px] ${cvPaperMode ? 'text-slate-900' : 'text-on-surface'}">Tools/Platforms:</span>
+            <span class="${cvPaperMode ? 'text-slate-800' : 'text-on-surface'}">${cv.skills.tools}</span>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2">
+            <span class="font-bold sm:min-w-[140px] ${cvPaperMode ? 'text-slate-900' : 'text-on-surface'}">Soft Skills:</span>
+            <span class="${cvPaperMode ? 'text-slate-800' : 'text-on-surface'}">${cv.skills.soft}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. PROJECTS Section -->
+      <div>
+        <div class="flex items-center gap-2 border-b border-outline-variant/30 pb-1.5 mb-3">
+          <span class="material-symbols-outlined text-primary text-lg">deployed_code</span>
+          <h2 class="text-base sm:text-lg font-bold font-headline-md uppercase tracking-wider ${cvPaperMode ? 'text-slate-900' : 'text-on-surface'}">Projects</h2>
+        </div>
+
+        <div class="space-y-5 text-xs sm:text-sm font-body-md">
+          <!-- Project 1: IoT -->
+          <div>
+            <h3 class="font-bold text-sm sm:text-base ${cvPaperMode ? 'text-blue-900' : 'text-primary'} mb-2">
+              “IoT Accident Detection & Driver Safety System with GPS–GSM Alerts and Multi-Sensor Monitoring.”
+            </h3>
+            <ul class="space-y-1.5 pl-4 list-disc ${cvPaperMode ? 'text-slate-800' : 'text-on-surface-variant'} marker:text-primary">
+              ${cv.projects[0].points.map(pt => `<li>${pt}</li>`).join("")}
+            </ul>
+          </div>
+
+          <!-- Project 2: KBC -->
+          <div>
+            <h3 class="font-bold text-sm sm:text-base ${cvPaperMode ? 'text-blue-900' : 'text-primary'} mb-2">
+              “Make KBC Game using C#”
+            </h3>
+            <ul class="space-y-1.5 pl-4 list-disc ${cvPaperMode ? 'text-slate-800' : 'text-on-surface-variant'} marker:text-primary">
+              ${cv.projects[1].points.map(pt => `<li>${pt}</li>`).join("")}
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. CERTIFICATES Section -->
+      <div>
+        <div class="flex items-center gap-2 border-b border-outline-variant/30 pb-1.5 mb-3">
+          <span class="material-symbols-outlined text-primary text-lg">workspace_premium</span>
+          <h2 class="text-base sm:text-lg font-bold font-headline-md uppercase tracking-wider ${cvPaperMode ? 'text-slate-900' : 'text-on-surface'}">Certificates</h2>
+        </div>
+
+        <div class="space-y-2 text-xs sm:text-sm font-body-md">
+          ${cv.certificates.map(cert => `
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between py-1 border-b border-outline-variant/10 gap-1">
+              <span class="${cvPaperMode ? 'text-slate-900 font-medium' : 'text-on-surface'}">
+                ${cert.name} | <span class="${cvPaperMode ? 'text-blue-800 font-semibold' : 'text-primary'}">${cert.issuer}</span>
+              </span>
+              <span class="text-xs font-mono font-semibold ${cvPaperMode ? 'text-slate-600' : 'text-outline'} sm:text-right">
+                ${cert.date}
+              </span>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+
+      <!-- 5. EDUCATION Section -->
+      <div>
+        <div class="flex items-center gap-2 border-b border-outline-variant/30 pb-1.5 mb-3">
+          <span class="material-symbols-outlined text-primary text-lg">school</span>
+          <h2 class="text-base sm:text-lg font-bold font-headline-md uppercase tracking-wider ${cvPaperMode ? 'text-slate-900' : 'text-on-surface'}">Education</h2>
+        </div>
+
+        <div class="space-y-4 text-xs sm:text-sm font-body-md">
+          <!-- LPU B.Tech -->
+          <div class="flex flex-col sm:flex-row justify-between gap-1">
+            <div>
+              <div class="font-bold ${cvPaperMode ? 'text-slate-900' : 'text-on-surface'}">Lovely Professional University</div>
+              <div class="${cvPaperMode ? 'text-slate-700' : 'text-on-surface-variant'}">Bachelor of Technology</div>
+              <div class="${cvPaperMode ? 'text-blue-900 font-semibold' : 'text-primary'}">Computer Science and Engineering (AI/ML)</div>
+            </div>
+            <div class="sm:text-right text-xs font-mono font-semibold ${cvPaperMode ? 'text-slate-600' : 'text-outline'}">
+              <div>Phagwara, Punjab</div>
+              <div>Aug’ 25 – Present</div>
+            </div>
+          </div>
+
+          <!-- School Intermediate -->
+          <div class="flex flex-col sm:flex-row justify-between gap-1 pt-2 border-t border-outline-variant/10">
+            <div>
+              <div class="font-bold ${cvPaperMode ? 'text-slate-900' : 'text-on-surface'}">Indigo Public Sr. Sec. School</div>
+              <div class="${cvPaperMode ? 'text-slate-700' : 'text-on-surface-variant'}">Intermediate</div>
+              <div class="font-semibold ${cvPaperMode ? 'text-emerald-700' : 'text-emerald-400'}">Percentage: 85 %</div>
+            </div>
+            <div class="sm:text-right text-xs font-mono font-semibold ${cvPaperMode ? 'text-slate-600' : 'text-outline'}">
+              <div>Jodhpur, Rajasthan</div>
+              <div>July’ 22– April’ 23</div>
+            </div>
+          </div>
+
+          <!-- School Matriculation -->
+          <div class="flex flex-col sm:flex-row justify-between gap-1 pt-2 border-t border-outline-variant/10">
+            <div>
+              <div class="font-bold ${cvPaperMode ? 'text-slate-900' : 'text-on-surface'}">Indigo Public Sr. Sec. School</div>
+              <div class="${cvPaperMode ? 'text-slate-700' : 'text-on-surface-variant'}">Matriculation</div>
+              <div class="font-semibold ${cvPaperMode ? 'text-emerald-700' : 'text-emerald-400'}">PCM; Percentage: 77%</div>
+            </div>
+            <div class="sm:text-right text-xs font-mono font-semibold ${cvPaperMode ? 'text-slate-600' : 'text-outline'}">
+              <div>Jodhpur, Rajasthan</div>
+              <div>July’ 24 – April’ 25</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom Actions -->
+    <div class="flex flex-wrap items-center justify-between gap-3 pt-6 mt-6 border-t border-outline-variant/20">
+      <div class="text-xs text-outline font-label-sm">
+        Verified Curriculum Vitae • Updated 2026
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="printCv()" class="px-4 py-2 rounded-lg bg-primary text-on-primary hover:bg-primary-bright text-xs font-label-sm font-semibold transition-all flex items-center gap-1.5 shadow-[0_0_12px_rgba(173,198,255,0.25)]">
+          <span class="material-symbols-outlined text-sm">print</span> Print / Save PDF
+        </button>
+        <button onclick="closeCvModal()" class="px-4 py-2 rounded-lg bg-surface-container border border-outline-variant/30 text-on-surface hover:bg-surface-container-high text-xs font-label-sm transition-all">
+          Close
+        </button>
+      </div>
+    </div>
+  `;
+
+  modal.classList.remove("hidden");
+  document.body.classList.add("overflow-hidden");
+  requestAnimationFrame(() => modal.classList.add("modal-active"));
+}
+
+function closeCvModal() {
+  const modal = document.getElementById("cv-modal");
+  if (!modal) return;
+  modal.classList.remove("modal-active");
+  setTimeout(() => {
+    modal.classList.add("hidden");
+    document.body.classList.remove("overflow-hidden");
+  }, 300);
+}
+
+function toggleCvPaperMode() {
+  cvPaperMode = !cvPaperMode;
+  const container = document.getElementById("cv-document-container");
+  const modeText = document.getElementById("cv-theme-mode-text");
+  
+  if (container) {
+    if (cvPaperMode) {
+      container.classList.remove("cv-paper-dark");
+      container.classList.add("cv-paper-light");
+    } else {
+      container.classList.remove("cv-paper-light");
+      container.classList.add("cv-paper-dark");
+    }
+  }
+  
+  if (modeText) {
+    modeText.textContent = cvPaperMode ? 'Dark Theme' : 'Paper Sheet';
+  }
+  
+  // Re-render CV modal to update text colors properly
+  openCvModal();
+}
+
+function printCv() {
+  // If user is viewing inside modal, launch print dialog directly
+  window.print();
+}
+
+function copyCvPlainText() {
+  const cv = PORTFOLIO_DATA.cv;
+  if (!cv) return;
+
+  const plainText = `
+MOHIT GEHLOT
+Email: ${cv.email} | Mobile: ${cv.phone}
+LinkedIn: ${cv.linkedin.url}
+GitHub: ${cv.github.url}
+HackerRank: ${cv.hackerrank.url}
+
+SKILLS:
+- Languages: ${cv.skills.languages}
+- Web Technologies: ${cv.skills.web}
+- Tools/Platforms: ${cv.skills.tools}
+- Soft Skills: ${cv.skills.soft}
+
+PROJECTS:
+1. ${cv.projects[0].title}
+${cv.projects[0].points.map(p => `   • ${p}`).join("\n")}
+
+2. ${cv.projects[1].title}
+${cv.projects[1].points.map(p => `   • ${p}`).join("\n")}
+
+CERTIFICATES:
+${cv.certificates.map(c => `• ${c.name} | ${c.issuer} (${c.date})`).join("\n")}
+
+EDUCATION:
+• Lovely Professional University, Phagwara, Punjab
+  Bachelor of Technology in Computer Science and Engineering (AI/ML)
+  Duration: Aug' 25 – Present
+• Indigo Public Sr. Sec. School, Jodhpur, Rajasthan
+  Intermediate (July' 22 – April' 23) - 85%
+• Indigo Public Sr. Sec. School, Jodhpur, Rajasthan
+  Matriculation (July' 24 – April' 25) - PCM; 77%
+`.trim();
+
+  copyToClipboard(plainText, "Full CV Plain Text");
+}
+
 // Global modal escape and backdrop listeners
 window.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
@@ -699,5 +1006,7 @@ window.addEventListener("keydown", (e) => {
     closeCertificateModal();
     closeEmailModal();
     closePhoneModal();
+    closeCvModal();
   }
 });
+

@@ -533,3 +533,90 @@ html.light footer {
 .theme-toggle-btn:hover {
   transform: rotate(15deg) scale(1.08);
 }
+
+/* ==========================================================================
+   Curriculum Vitae (CV) Modal & Paper Layout Styles
+   ========================================================================== */
+.cv-paper-dark {
+  background-color: #11141b;
+  color: #e1e2ec;
+  border-color: rgba(173, 198, 255, 0.2);
+}
+
+.cv-paper-light {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #e2e8f0 !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08) !important;
+}
+
+.cv-paper-light h1,
+.cv-paper-light h2,
+.cv-paper-light h3,
+.cv-paper-light h4 {
+  color: #0f172a !important;
+}
+
+.cv-paper-light a {
+  color: #2563eb !important;
+}
+
+.cv-paper-light span.font-semibold,
+.cv-paper-light span.font-bold {
+  color: #0f172a !important;
+}
+
+/* Print Optimization for CV */
+@media print {
+  header, footer, #back-to-top, .ambient-glow-1, .ambient-glow-2, #toast-container, #scroll-progress, main {
+    display: none !important;
+  }
+  
+  #cv-modal {
+    position: static !important;
+    display: block !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  
+  #cv-modal .modal-content {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: none !important;
+    box-shadow: none !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  
+  #cv-modal button,
+  #cv-modal .flex.items-center.justify-between.pb-4,
+  #cv-modal .border-t.border-outline-variant\/20 {
+    display: none !important;
+  }
+  
+  #cv-document-container {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  
+  #cv-document-container * {
+    color: #111827 !important;
+  }
+  
+  #cv-document-container h1,
+  #cv-document-container h2 {
+    color: #1e3a8a !important;
+  }
+
+  @page {
+    margin: 12mm 15mm;
+    size: A4 portrait;
+  }
+}
+

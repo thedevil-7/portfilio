@@ -113,16 +113,36 @@ class PortfolioTerminal {
         this.printLine(`
 <div class="text-on-surface-variant space-y-1">
   <span class="text-primary font-bold">AVAILABLE COMMANDS:</span><br>
+  • <span class="text-secondary">cv</span> / <span class="text-secondary">resume</span>      : Open interactive Curriculum Vitae (CV) viewer<br>
   • <span class="text-secondary">bio</span> / <span class="text-secondary">about</span>       : View Mohit's professional background & education<br>
   • <span class="text-secondary">skills</span>            : List all technical stacks & proficiencies<br>
   • <span class="text-secondary">projects</span>          : List featured projects<br>
   • <span class="text-secondary">project &lt;id&gt;</span>       : Open modal for specific project (e.g. 'project iot')<br>
   • <span class="text-secondary">certs</span>             : List academic & industry certifications<br>
   • <span class="text-secondary">contact</span>           : Display email, phone, and social handles<br>
-  • <span class="text-secondary">cat resume.txt</span>    : Display quick resume summary<br>
+  • <span class="text-secondary">cat cv.txt</span>        : Display quick resume summary in terminal<br>
   • <span class="text-secondary">clear</span>             : Clear terminal screen<br>
   • <span class="text-secondary">exit</span>              : Close terminal drawer
 </div>`);
+        break;
+
+      case "cv":
+      case "resume":
+        this.printLine(`Opening <span class="text-primary font-bold">Mohit Gehlot's Curriculum Vitae (CV)</span>...`, "text-emerald-400");
+        this.printLine(`
+<div class="p-3 bg-surface-container-low/80 rounded border border-primary/30 text-xs font-mono space-y-2">
+  <div class="text-primary font-bold text-sm">MOHIT GEHLOT - CV</div>
+  <div>🎓 B.Tech CSE (AI/ML) @ Lovely Professional University</div>
+  <div>💻 Skills: Python, C, C++, SQL, HTML/CSS, VS Code, Figma, GitHub, Antigravity</div>
+  <div>🚀 Projects: IoT Accident Detection (Arduino UNO R4/Nano), KBC Game in C#</div>
+  <div>📜 Certifications: Coursera, Tech Veda, Infosys Springboard, NeoColab</div>
+  <div class="pt-1">
+    <button onclick="openCvModal(event)" class="px-3 py-1 bg-primary text-on-primary rounded text-xs font-semibold hover:bg-primary-bright transition-all inline-flex items-center gap-1 cursor-pointer">
+      <span class="material-symbols-outlined text-xs">open_in_new</span> Launch Interactive CV Viewer
+    </button>
+  </div>
+</div>`);
+        openCvModal();
         break;
 
       case "about":
@@ -191,17 +211,18 @@ class PortfolioTerminal {
         break;
 
       case "cat":
-        if (arg === "resume.txt" || arg === "resume") {
+        if (arg === "resume.txt" || arg === "resume" || arg === "cv.txt" || arg === "cv") {
           this.printLine(`
 <div class="p-3 bg-black/60 rounded border border-outline-variant/30 text-xs font-mono space-y-2">
   <div class="text-primary font-bold text-sm">RESUME: ${PORTFOLIO_DATA.profile.name.toUpperCase()}</div>
-  <div>EDUCATION: B.Tech CSE (AI/ML) @ Lovely Professional University (2025-Present)</div>
-  <div>CORE SKILLS: Python, C++, C, SQL, HTML5, CSS3, JavaScript, Machine Learning, IoT (ESP32/Arduino)</div>
-  <div>FLAGSHIP: IoT Real-Time Accident Detection with GPS Geofencing & GSM Telemetry</div>
+  <div>EDUCATION: B.Tech CSE (AI/ML) @ Lovely Professional University (Aug' 25 - Present)</div>
+  <div>CORE SKILLS: Python, C, C++, SQL, HTML/CSS, VS Code, Figma, GitHub, Antigravity</div>
+  <div>FLAGSHIP: IoT Real-Time Accident Detection & Driver Safety System</div>
   <div>CONTACT: ${PORTFOLIO_DATA.profile.email} | ${PORTFOLIO_DATA.profile.phone}</div>
+  <div class="pt-1"><span class="text-secondary cursor-pointer underline" onclick="openCvModal(event)">Click here to open visual CV</span></div>
 </div>`);
         } else {
-          this.printLine(`cat: ${arg || 'file'}: No such file. Try 'cat resume.txt'`, "text-rose-400");
+          this.printLine(`cat: ${arg || 'file'}: No such file. Try 'cat cv.txt' or 'cv'`, "text-rose-400");
         }
         break;
 

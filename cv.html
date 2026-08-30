@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mohit Gehlot - Curriculum Vitae (CV)</title>
+  <meta name="description" content="Official Curriculum Vitae of Mohit Gehlot - B.Tech Computer Science & Engineering (AI/ML) Student at Lovely Professional University.">
+
+  <!-- Google Fonts: Geist & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#2563eb",
+            "primary-dark": "#1d4ed8",
+            "surface": "#f8fafc",
+            "surface-dark": "#0f172a"
+          },
+          fontFamily: {
+            "sans": ["Geist", "sans-serif"],
+            "mono": ["JetBrains Mono", "monospace"]
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .cv-sheet {
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .cv-sheet {
+        box-shadow: none !important;
+        border: none !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        border-radius: 0 !important;
+      }
+      a {
+        text-decoration: none !important;
+        color: #1e3a8a !important;
+      }
+      @page {
+        margin: 12mm 15mm;
+        size: A4 portrait;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 dark:bg-slate-900 text-slate-900 dark:text-slate-100 min-h-screen py-6 sm:py-10 px-3 sm:px-6 transition-colors">
+
+  <!-- Top Action Floating Bar (Hidden on Print) -->
+  <div class="no-print max-w-4xl mx-auto mb-6 flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-800 p-4 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700">
+    <div class="flex items-center gap-2">
+      <a href="index.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:text-primary text-xs font-semibold transition-all">
+        <span class="material-symbols-outlined text-sm">arrow_back</span> Back to Portfolio
+      </a>
+      <span class="text-xs text-slate-400 font-mono hidden sm:inline">•</span>
+      <span class="text-xs font-medium text-slate-500 dark:text-slate-400 hidden sm:inline">Official Curriculum Vitae</span>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition-all shadow-sm">
+        <span class="material-symbols-outlined text-sm">print</span> Print / Save PDF
+      </button>
+      <button onclick="copyCvText()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-all">
+        <span class="material-symbols-outlined text-sm">content_copy</span> Copy Text
+      </button>
+      <button onclick="toggleTheme()" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:text-primary transition-all" title="Toggle Dark/Light Mode">
+        <span class="material-symbols-outlined text-base" id="theme-icon">dark_mode</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main CV Paper Document -->
+  <main class="cv-sheet max-w-4xl mx-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-12 transition-colors">
+    
+    <!-- 1. Header -->
+    <header class="border-b-2 border-slate-800 dark:border-slate-300 pb-5 mb-5">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-blue-900 dark:text-blue-400 font-sans">
+        Mohit Gehlot
+      </h1>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-1.5 gap-x-4 mt-3 text-xs sm:text-sm font-sans text-slate-800 dark:text-slate-200">
+        <div>
+          <span class="font-bold">LinkedIn:</span> 
+          <a href="https://www.linkedin.com/feed/" target="_blank" class="text-blue-700 dark:text-blue-400 hover:underline">(18) Mohit Gehlot | LinkedIn</a>
+        </div>
+        <div>
+          <span class="font-bold">Email:</span> 
+          <a href="mailto:mggehlot2004@gmail.com" class="text-blue-700 dark:text-blue-400 hover:underline">mggehlot2004@gmail.com</a>
+        </div>
+        <div>
+          <span class="font-bold">Github:</span> 
+          <a href="https://github.com/mgMohitgehlot" target="_blank" class="text-blue-700 dark:text-blue-400 hover:underline">mgMohitgehlot (Mohit Gehlot)</a>
+        </div>
+        <div>
+          <span class="font-bold">Mobile:</span> 
+          <a href="tel:+917878316493" class="text-blue-700 dark:text-blue-400 hover:underline">+917878316493</a>
+        </div>
+        <div class="sm:col-span-2">
+          <span class="font-bold">Hacker Rank:</span> 
+          <a href="https://www.hackerrank.com/profile/mggehlot2004" target="_blank" class="text-blue-700 dark:text-blue-400 hover:underline">Mohit Gehlot - mggehlot2004 | HackerRank</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. SKILLS -->
+    <section class="mb-5">
+      <h2 class="text-sm font-extrabold uppercase tracking-wider text-blue-900 dark:text-blue-400 border-b border-slate-300 dark:border-slate-700 pb-1 mb-2">
+        SKILLS
+      </h2>
+      <div class="space-y-1.5 text-xs sm:text-sm text-slate-800 dark:text-slate-200">
+        <div class="flex flex-col sm:flex-row sm:items-baseline">
+          <span class="font-bold sm:w-44 text-slate-900 dark:text-slate-100">Languages:</span>
+          <span>Python, C, C++, SQL</span>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-baseline">
+          <span class="font-bold sm:w-44 text-slate-900 dark:text-slate-100">Web Technologies:</span>
+          <span>HTML and CSS</span>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-baseline">
+          <span class="font-bold sm:w-44 text-slate-900 dark:text-slate-100">Tools/Platforms:</span>
+          <span>Visual Studio code, Figma, GitHub, Antigravity</span>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-baseline">
+          <span class="font-bold sm:w-44 text-slate-900 dark:text-slate-100">Soft Skills:</span>
+          <span>Problem-Solving, Team Player, Adaptability</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROJECTS -->
+    <section class="mb-5">
+      <h2 class="text-sm font-extrabold uppercase tracking-wider text-blue-900 dark:text-blue-400 border-b border-slate-300 dark:border-slate-700 pb-1 mb-3">
+        PROJECTS
+      </h2>
+
+      <!-- Project 1 -->
+      <div class="mb-4">
+        <h3 class="font-bold text-xs sm:text-sm text-blue-900 dark:text-blue-300 mb-1.5">
+          “IoT Accident Detection & Driver Safety System with GPS–GSM Alerts and Multi-Sensor Monitoring.”
+        </h3>
+        <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
+          <li>Developed an IoT-based Accident Detection and Driver Safety System using Arduino UNO R4, GPS, GSM, Ultrasonic, IR, and MQ-3 alcohol sensors.</li>
+          <li>Implemented automatic accident alert functionality that sends real-time GPS location to registered mobile numbers through GSM communication.</li>
+          <li>Designed multi-sensor monitoring for obstacle detection, drowsiness detection, and alcohol sensing with priority-based alert handling and buzzer notifications.</li>
+          <li>Integrated dual-microcontroller communication (UNO R4 → Arduino Nano) to ensure stable GSM messaging and optimized system performance.</li>
+        </ul>
+      </div>
+
+      <!-- Project 2 -->
+      <div>
+        <h3 class="font-bold text-xs sm:text-sm text-blue-900 dark:text-blue-300 mb-1.5">
+          “Make KBC Game using C#”
+        </h3>
+        <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
+          <li>Develop KBC like Question and in the Form of MCQ.</li>
+          <li>In this also have scores point.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4. CERTIFICATES -->
+    <section class="mb-5">
+      <h2 class="text-sm font-extrabold uppercase tracking-wider text-blue-900 dark:text-blue-400 border-b border-slate-300 dark:border-slate-700 pb-1 mb-2">
+        CERTIFICATES
+      </h2>
+      <div class="space-y-1 text-xs sm:text-sm text-slate-800 dark:text-slate-200">
+        <div class="flex justify-between items-center py-0.5">
+          <span>Personal Productivity, Time Management and Prioritization | <span class="font-medium text-slate-900 dark:text-slate-100">Coursera</span></span>
+          <span class="font-mono text-xs font-semibold text-slate-600 dark:text-slate-400">Aug’ 25</span>
+        </div>
+        <div class="flex justify-between items-center py-0.5">
+          <span>Building Positive Attitude | <span class="font-medium text-slate-900 dark:text-slate-100">Tech Veda</span></span>
+          <span class="font-mono text-xs font-semibold text-slate-600 dark:text-slate-400">Aug’ 25</span>
+        </div>
+        <div class="flex justify-between items-center py-0.5">
+          <span>Cyber Security | <span class="font-medium text-slate-900 dark:text-slate-100">Infosys</span></span>
+          <span class="font-mono text-xs font-semibold text-slate-600 dark:text-slate-400">March’ 26</span>
+        </div>
+        <div class="flex justify-between items-center py-0.5">
+          <span>Computer Programming | <span class="font-medium text-slate-900 dark:text-slate-100">NeoColab</span></span>
+          <span class="font-mono text-xs font-semibold text-slate-600 dark:text-slate-400">May’ 26</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. EDUCATION -->
+    <section>
+      <h2 class="text-sm font-extrabold uppercase tracking-wider text-blue-900 dark:text-blue-400 border-b border-slate-300 dark:border-slate-700 pb-1 mb-3">
+        EDUCATION
+      </h2>
+      <div class="space-y-3 text-xs sm:text-sm text-slate-800 dark:text-slate-200">
+        <!-- University -->
+        <div class="flex justify-between items-start">
+          <div>
+            <div class="font-bold text-slate-900 dark:text-slate-100">Lovely Professional University</div>
+            <div>Bachelor of Technology</div>
+            <div class="text-blue-800 dark:text-blue-400 font-semibold">Computer Science and Engineering (AI/ML)</div>
+          </div>
+          <div class="text-right font-mono text-xs text-slate-600 dark:text-slate-400">
+            <div>Phagwara, Punjab</div>
+            <div class="font-semibold">Aug’ 25 – Present</div>
+          </div>
+        </div>
+
+        <!-- School Intermediate -->
+        <div class="flex justify-between items-start pt-2 border-t border-slate-100 dark:border-slate-800">
+          <div>
+            <div class="font-bold text-slate-900 dark:text-slate-100">Indigo public Sr. Sec. School</div>
+            <div>Intermediate</div>
+            <div class="font-semibold text-emerald-700 dark:text-emerald-400">Percentage: 85 %</div>
+          </div>
+          <div class="text-right font-mono text-xs text-slate-600 dark:text-slate-400">
+            <div>Jodhpur, Rajasthan</div>
+            <div class="font-semibold">July’ 22– April’ 23</div>
+          </div>
+        </div>
+
+        <!-- School Matriculation -->
+        <div class="flex justify-between items-start pt-2 border-t border-slate-100 dark:border-slate-800">
+          <div>
+            <div class="font-bold text-slate-900 dark:text-slate-100">Indigo public Sr. Sec. School</div>
+            <div>Matriculation</div>
+            <div class="font-semibold text-emerald-700 dark:text-emerald-400">PCM; Percentage: 77%</div>
+          </div>
+          <div class="text-right font-mono text-xs text-slate-600 dark:text-slate-400">
+            <div>Jodhpur, Rajasthan</div>
+            <div class="font-semibold">July’ 24 – April’ 25</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    function toggleTheme() {
+      const html = document.documentElement;
+      const icon = document.getElementById("theme-icon");
+      if (html.classList.contains("dark")) {
+        html.classList.remove("dark");
+        html.classList.add("light");
+        if (icon) icon.textContent = "dark_mode";
+      } else {
+        html.classList.remove("light");
+        html.classList.add("dark");
+        if (icon) icon.textContent = "light_mode";
+      }
+    }
+
+    function copyCvText() {
+      const plainText = `
+MOHIT GEHLOT
+Email: mggehlot2004@gmail.com | Mobile: +917878316493
+LinkedIn: https://www.linkedin.com/feed/
+GitHub: https://github.com/mgMohitgehlot
+HackerRank: https://www.hackerrank.com/profile/mggehlot2004
+
+SKILLS
+Languages: Python, C, C++, SQL
+Web Technologies: HTML and CSS
+Tools/Platforms: Visual Studio code, Figma, GitHub, Antigravity
+Soft Skills: Problem-Solving, Team Player, Adaptability
+
+PROJECTS
+“IoT Accident Detection & Driver Safety System with GPS–GSM Alerts and Multi-Sensor Monitoring.”
+• Developed an IoT-based Accident Detection and Driver Safety System using Arduino UNO R4, GPS, GSM, Ultrasonic, IR, and MQ-3 alcohol sensors.
+• Implemented automatic accident alert functionality that sends real-time GPS location to registered mobile numbers through GSM communication
+• Designed multi-sensor monitoring for obstacle detection, drowsiness detection, and alcohol sensing with priority-based alert handling and buzzer notifications.
+• Integrated dual-microcontroller communication (UNO R4 → Arduino Nano) to ensure stable GSM messaging and optimized system performance.
+
+“Make KBC Game using C#”
+• Develop KBC like Question and in the Form of MCQ
+• In this also have scores point
+
+CERTIFICATES
+Personal Productivity, Time Management and Prioritization | Coursera - Aug’ 25
+Building Positive Attitude | Tech Veda - Aug’ 25
+Cyber Security | Infosys - March’ 26
+Computer Programming | NeoColab - May’ 26
+
+EDUCATION
+Lovely Professional University, Phagwara, Punjab
+Bachelor of Technology, Computer Science and Engineering (AI/ML) (Aug’ 25 – Present)
+
+Indigo public Sr. Sec. School, Jodhpur, Rajasthan
+Intermediate (July’ 22– April’ 23) - Percentage: 85 %
+
+Indigo public Sr. Sec. School, Jodhpur, Rajasthan
+Matriculation (July’ 24 – April’ 25) - PCM; Percentage: 77%
+`.trim();
+
+      navigator.clipboard.writeText(plainText).then(() => {
+        alert("Mohit Gehlot's CV plain text copied to clipboard!");
+      }).catch(() => {
+        alert("Failed to copy text automatically.");
+      });
+    }
+  </script>
+</body>
+</html>
