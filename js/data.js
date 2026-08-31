@@ -260,8 +260,9 @@ const PORTFOLIO_DATA = {
     name: "Mohit Gehlot",
     email: "mggehlot2004@gmail.com",
     phone: "+917878316493",
+    pdfUrl: "assets/Mohit_Gehlot_CV.pdf",
     linkedin: {
-      text: "Mohit Gehlot | LinkedIn",
+      text: "(18) Mohit Gehlot | LinkedIn",
       url: "https://www.linkedin.com/feed/"
     },
     github: {
@@ -273,34 +274,34 @@ const PORTFOLIO_DATA = {
       url: "https://www.hackerrank.com/profile/mggehlot2004"
     },
     skills: {
-      languages: "Python, C, C++, SQL",
+      languages: "Python ,C , C++, SQL",
       web: "HTML and CSS",
-      tools: "Visual Studio code, Figma, GitHub, Antigravity",
+      tools: "Visual Studio code, Figma, GitHub , Antigravity",
       soft: "Problem-Solving, Team Player, Adaptability"
     },
     projects: [
       {
-        title: "IoT Accident Detection & Driver Safety System with GPS–GSM Alerts and Multi-Sensor Monitoring.",
+        title: "“IoT Accident Detection & Driver Safety System with GPS–GSM Alerts and Multi-Sensor Monitoring.”",
         points: [
-          "Developed an IoT-based Accident Detection and Driver Safety System using Arduino UNO R4, GPS, GSM, Ultrasonic, IR, and MQ-3 alcohol sensors.",
-          "Implemented automatic accident alert functionality that sends real-time GPS location to registered mobile numbers through GSM communication.",
+          "Developed an IoT-based Accident Detection and Driver Safety System using Arduino UNO R4, GPS, GSM ,Ultrasonic, IR, and MQ-3 alcohol sensors.",
+          "Implemented automatic accident alert functionality that sends real-time GPS location to registered mobile numbers through GSM communication",
           "Designed multi-sensor monitoring for obstacle detection, drowsiness detection, and alcohol sensing with priority-based alert handling and buzzer notifications.",
           "Integrated dual-microcontroller communication (UNO R4 → Arduino Nano) to ensure stable GSM messaging and optimized system performance."
         ]
       },
       {
-        title: "Make KBC Game using C#",
+        title: "“Make KBC Game using C”",
         points: [
-          "Develop KBC like Question and in the Form of MCQ.",
-          "In this also have scores point."
+          "Develop KBC like Question and in the Form of MCQ",
+          "In this also have scores point"
         ]
       }
     ],
     certificates: [
-      { name: "Personal Productivity, Time Management and Prioritization", issuer: "Coursera", date: "Aug' 25" },
-      { name: "Building Positive Attitude", issuer: "Tech Veda", date: "Aug' 25" },
-      { name: "Cyber Security", issuer: "Infosys", date: "March' 26" },
-      { name: "Computer Programming", issuer: "NeoColab", date: "May' 26" }
+      { name: "Personal Productivity, Time Management and Prioritization", issuer: "Coursera", date: "Aug’ 25" },
+      { name: "Budling Positive Attitude", issuer: "Tech Veda", date: "Aug’25" },
+      { name: "Cyber Security", issuer: "Infosys", date: "March’26" },
+      { name: "Computer Programming", issuer: "NeoColab", date: "May’26" }
     ],
     education: [
       {
@@ -308,22 +309,22 @@ const PORTFOLIO_DATA = {
         location: "Phagwara, Punjab",
         degree: "Bachelor of Technology",
         field: "Computer Science and Engineering (AI/ML)",
-        duration: "Aug' 25 – Present"
+        duration: "Aug’ 25 – Present"
       },
       {
-        institution: "Indigo Public Sr. Sec. School",
+        institution: "I.P.S.Indigo public Sr. Sec. School",
         location: "Jodhpur, Rajasthan",
         degree: "Intermediate",
         percentage: "85 %",
-        duration: "July' 22– April' 23"
+        duration: "July’ 22– April’ 23"
       },
       {
-        institution: "Indigo Public Sr. Sec. School",
+        institution: "Indigo public Sr. Sec. School",
         location: "Jodhpur, Rajasthan",
         degree: "Matriculation",
         field: "PCM",
         percentage: "77%",
-        duration: "July' 24 – April' 25"
+        duration: "July’ 24 – April’ 25"
       }
     ]
   }

@@ -134,7 +134,7 @@ class PortfolioTerminal {
   <div class="text-primary font-bold text-sm">MOHIT GEHLOT - CV</div>
   <div>🎓 B.Tech CSE (AI/ML) @ Lovely Professional University</div>
   <div>💻 Skills: Python, C, C++, SQL, HTML/CSS, VS Code, Figma, GitHub, Antigravity</div>
-  <div>🚀 Projects: IoT Accident Detection (Arduino UNO R4/Nano), KBC Game in C#</div>
+  <div>🚀 Projects: IoT Accident Detection (Arduino UNO R4/Nano), KBC Game in C</div>
   <div>📜 Certifications: Coursera, Tech Veda, Infosys Springboard, NeoColab</div>
   <div class="pt-1">
     <button onclick="openCvModal(event)" class="px-3 py-1 bg-primary text-on-primary rounded text-xs font-semibold hover:bg-primary-bright transition-all inline-flex items-center gap-1 cursor-pointer">

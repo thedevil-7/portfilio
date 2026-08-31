@@ -723,8 +723,11 @@ function openCvModal(e) {
 
       <!-- Quick Action Buttons -->
       <div class="flex flex-wrap items-center gap-2">
+        <a href="${cv.pdfUrl || 'assets/Mohit_Gehlot_CV.pdf'}" download="Mohit_Gehlot_CV.pdf" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-label-sm font-semibold transition-all flex items-center gap-1.5 shadow-[0_0_15px_rgba(16,185,129,0.3)]" title="Download Official CV PDF">
+          <span class="material-symbols-outlined text-sm">download</span> Download PDF
+        </a>
         <button onclick="printCv()" class="px-3.5 py-2 rounded-lg bg-primary text-on-primary hover:bg-primary-bright text-xs font-label-sm font-semibold transition-all flex items-center gap-1.5 shadow-[0_0_15px_rgba(173,198,255,0.25)]" title="Print or Save as PDF">
-          <span class="material-symbols-outlined text-sm">print</span> Print / Save PDF
+          <span class="material-symbols-outlined text-sm">print</span> Print / Save
         </button>
         <a href="cv.html" target="_blank" class="px-3 py-2 rounded-lg bg-surface-container text-on-surface hover:text-primary hover:bg-surface-container-high border border-outline-variant/30 text-xs font-label-sm font-semibold transition-all flex items-center gap-1.5" title="Open Standalone CV in New Window">
           <span class="material-symbols-outlined text-sm">open_in_new</span> Open Fullpage
@@ -809,7 +812,7 @@ function openCvModal(e) {
           <!-- Project 1: IoT -->
           <div>
             <h3 class="font-bold text-sm sm:text-base ${cvPaperMode ? 'text-blue-900' : 'text-primary'} mb-2">
-              “IoT Accident Detection & Driver Safety System with GPS–GSM Alerts and Multi-Sensor Monitoring.”
+              ${cv.projects[0].title}
             </h3>
             <ul class="space-y-1.5 pl-4 list-disc ${cvPaperMode ? 'text-slate-800' : 'text-on-surface-variant'} marker:text-primary">
               ${cv.projects[0].points.map(pt => `<li>${pt}</li>`).join("")}
@@ -818,8 +821,8 @@ function openCvModal(e) {
 
           <!-- Project 2: KBC -->
           <div>
-            <h3 class="font-bold text-sm sm:text-base ${cvPaperMode ? 'text-blue-900' : 'text-primary'} mb-2">
-              “Make KBC Game using C#”
+            <h3 class="font-bold text-sm sm:text-base ${cvPaperMode ? 'text-slate-900' : 'text-on-surface'} mb-2">
+              ${cv.projects[1].title}
             </h3>
             <ul class="space-y-1.5 pl-4 list-disc ${cvPaperMode ? 'text-slate-800' : 'text-on-surface-variant'} marker:text-primary">
               ${cv.projects[1].points.map(pt => `<li>${pt}</li>`).join("")}
@@ -860,39 +863,39 @@ function openCvModal(e) {
           <!-- LPU B.Tech -->
           <div class="flex flex-col sm:flex-row justify-between gap-1">
             <div>
-              <div class="font-bold ${cvPaperMode ? 'text-slate-900' : 'text-on-surface'}">Lovely Professional University</div>
-              <div class="${cvPaperMode ? 'text-slate-700' : 'text-on-surface-variant'}">Bachelor of Technology</div>
-              <div class="${cvPaperMode ? 'text-blue-900 font-semibold' : 'text-primary'}">Computer Science and Engineering (AI/ML)</div>
+              <div class="font-bold ${cvPaperMode ? 'text-slate-900' : 'text-on-surface'}">${cv.education[0].institution}</div>
+              <div class="${cvPaperMode ? 'text-slate-700' : 'text-on-surface-variant'}">${cv.education[0].degree}</div>
+              <div class="${cvPaperMode ? 'text-red-800 font-semibold' : 'text-rose-400 font-semibold'}">${cv.education[0].field}</div>
             </div>
             <div class="sm:text-right text-xs font-mono font-semibold ${cvPaperMode ? 'text-slate-600' : 'text-outline'}">
-              <div>Phagwara, Punjab</div>
-              <div>Aug’ 25 – Present</div>
+              <div>${cv.education[0].location}</div>
+              <div>${cv.education[0].duration}</div>
             </div>
           </div>
 
           <!-- School Intermediate -->
-          <div class="flex flex-col sm:flex-row justify-between gap-1 pt-2 border-t border-outline-variant/10">
+          <div class="flex flex-col sm:flex-row justify-between gap-1 pt-2 border-t border-outline-variant/10 border-l-2 border-red-700 pl-3">
             <div>
-              <div class="font-bold ${cvPaperMode ? 'text-slate-900' : 'text-on-surface'}">Indigo Public Sr. Sec. School</div>
-              <div class="${cvPaperMode ? 'text-slate-700' : 'text-on-surface-variant'}">Intermediate</div>
-              <div class="font-semibold ${cvPaperMode ? 'text-emerald-700' : 'text-emerald-400'}">Percentage: 85 %</div>
+              <div class="font-bold ${cvPaperMode ? 'text-red-800' : 'text-rose-400'}">${cv.education[1].institution}</div>
+              <div class="${cvPaperMode ? 'text-slate-700' : 'text-on-surface-variant'}">${cv.education[1].degree}</div>
+              <div class="font-bold ${cvPaperMode ? 'text-slate-900' : 'text-on-surface'}">Percentage: ${cv.education[1].percentage}</div>
             </div>
             <div class="sm:text-right text-xs font-mono font-semibold ${cvPaperMode ? 'text-slate-600' : 'text-outline'}">
-              <div>Jodhpur, Rajasthan</div>
-              <div>July’ 22– April’ 23</div>
+              <div>${cv.education[1].location}</div>
+              <div>${cv.education[1].duration}</div>
             </div>
           </div>
 
           <!-- School Matriculation -->
-          <div class="flex flex-col sm:flex-row justify-between gap-1 pt-2 border-t border-outline-variant/10">
+          <div class="flex flex-col sm:flex-row justify-between gap-1 pt-2 border-t border-outline-variant/10 border-l-2 border-red-700 pl-3">
             <div>
-              <div class="font-bold ${cvPaperMode ? 'text-slate-900' : 'text-on-surface'}">Indigo Public Sr. Sec. School</div>
-              <div class="${cvPaperMode ? 'text-slate-700' : 'text-on-surface-variant'}">Matriculation</div>
-              <div class="font-semibold ${cvPaperMode ? 'text-emerald-700' : 'text-emerald-400'}">PCM; Percentage: 77%</div>
+              <div class="font-bold ${cvPaperMode ? 'text-red-800' : 'text-rose-400'}">${cv.education[2].institution}</div>
+              <div class="${cvPaperMode ? 'text-slate-700' : 'text-on-surface-variant'}">${cv.education[2].degree}</div>
+              <div class="font-bold ${cvPaperMode ? 'text-slate-900' : 'text-on-surface'}">${cv.education[2].field}; Percentage: ${cv.education[2].percentage}</div>
             </div>
             <div class="sm:text-right text-xs font-mono font-semibold ${cvPaperMode ? 'text-slate-600' : 'text-outline'}">
-              <div>Jodhpur, Rajasthan</div>
-              <div>July’ 24 – April’ 25</div>
+              <div>${cv.education[2].location}</div>
+              <div>${cv.education[2].duration}</div>
             </div>
           </div>
         </div>
@@ -903,11 +906,14 @@ function openCvModal(e) {
     <!-- Bottom Actions -->
     <div class="flex flex-wrap items-center justify-between gap-3 pt-6 mt-6 border-t border-outline-variant/20">
       <div class="text-xs text-outline font-label-sm">
-        Verified Curriculum Vitae • Updated 2026
+        Official Curriculum Vitae • Mohit Gehlot
       </div>
       <div class="flex items-center gap-2">
+        <a href="${cv.pdfUrl || 'assets/Mohit_Gehlot_CV.pdf'}" download="Mohit_Gehlot_CV.pdf" class="px-4 py-2 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 text-xs font-label-sm font-semibold transition-all flex items-center gap-1.5 shadow-sm">
+          <span class="material-symbols-outlined text-sm">download</span> Download PDF
+        </a>
         <button onclick="printCv()" class="px-4 py-2 rounded-lg bg-primary text-on-primary hover:bg-primary-bright text-xs font-label-sm font-semibold transition-all flex items-center gap-1.5 shadow-[0_0_12px_rgba(173,198,255,0.25)]">
-          <span class="material-symbols-outlined text-sm">print</span> Print / Save PDF
+          <span class="material-symbols-outlined text-sm">print</span> Print / Save
         </button>
         <button onclick="closeCvModal()" class="px-4 py-2 rounded-lg bg-surface-container border border-outline-variant/30 text-on-surface hover:bg-surface-container-high text-xs font-label-sm transition-all">
           Close
@@ -955,7 +961,6 @@ function toggleCvPaperMode() {
 }
 
 function printCv() {
-  // If user is viewing inside modal, launch print dialog directly
   window.print();
 }
 
@@ -964,36 +969,39 @@ function copyCvPlainText() {
   if (!cv) return;
 
   const plainText = `
-MOHIT GEHLOT
-Email: ${cv.email} | Mobile: ${cv.phone}
-LinkedIn: ${cv.linkedin.url}
-GitHub: ${cv.github.url}
-HackerRank: ${cv.hackerrank.url}
+Mohit Gehlot
+LinkedIn: ${cv.linkedin.text} | Email: ${cv.email}
+Github : ${cv.github.text} | Mobile: ${cv.phone}
+Hacker Rank : ${cv.hackerrank.text}
 
-SKILLS:
-- Languages: ${cv.skills.languages}
-- Web Technologies: ${cv.skills.web}
-- Tools/Platforms: ${cv.skills.tools}
-- Soft Skills: ${cv.skills.soft}
+SKILLS
+Languages: ${cv.skills.languages}
+Web Technologies: ${cv.skills.web}
+Tools/Platforms: ${cv.skills.tools}
+Soft Skills: ${cv.skills.soft}
 
-PROJECTS:
-1. ${cv.projects[0].title}
-${cv.projects[0].points.map(p => `   • ${p}`).join("\n")}
+PROJECTS
+${cv.projects[0].title}
+${cv.projects[0].points.map(p => `• ${p}`).join("\n")}
 
-2. ${cv.projects[1].title}
-${cv.projects[1].points.map(p => `   • ${p}`).join("\n")}
+${cv.projects[1].title}
+${cv.projects[1].points.map(p => `• ${p}`).join("\n")}
 
-CERTIFICATES:
-${cv.certificates.map(c => `• ${c.name} | ${c.issuer} (${c.date})`).join("\n")}
+CERTIFICATES
+${cv.certificates.map(c => `${c.name}| ${c.issuer} \t ${c.date}`).join("\n")}
 
-EDUCATION:
-• Lovely Professional University, Phagwara, Punjab
-  Bachelor of Technology in Computer Science and Engineering (AI/ML)
-  Duration: Aug' 25 – Present
-• Indigo Public Sr. Sec. School, Jodhpur, Rajasthan
-  Intermediate (July' 22 – April' 23) - 85%
-• Indigo Public Sr. Sec. School, Jodhpur, Rajasthan
-  Matriculation (July' 24 – April' 25) - PCM; 77%
+EDUCATION
+${cv.education[0].institution} \t ${cv.education[0].location}
+${cv.education[0].degree} \t ${cv.education[0].duration}
+${cv.education[0].field}
+
+${cv.education[1].institution} \t ${cv.education[1].location}
+${cv.education[1].degree} \t ${cv.education[1].duration}
+Percentage: ${cv.education[1].percentage}
+
+${cv.education[2].institution} \t ${cv.education[2].location}
+${cv.education[2].degree} \t ${cv.education[2].duration}
+${cv.education[2].field}; Percentage: ${cv.education[2].percentage}
 `.trim();
 
   copyToClipboard(plainText, "Full CV Plain Text");
