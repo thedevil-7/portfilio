@@ -6,7 +6,7 @@
   <style>
     @page {
       size: A4 portrait;
-      margin: 18mm 20mm 15mm 20mm;
+      margin: 18mm 20mm 18mm 20mm;
     }
     
     * {
@@ -19,7 +19,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       color: #0f172a;
       background: #ffffff;
-      line-height: 1.4;
+      line-height: 1.45;
       font-size: 10pt;
       padding: 0;
     }
@@ -30,32 +30,45 @@
       text-decoration: underline;
     }
 
+    /* Page Container */
+    .page {
+      width: 100%;
+      min-height: 250mm;
+      position: relative;
+    }
+
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+      padding-top: 5mm;
+    }
+
     /* Header */
     .header-title {
-      font-size: 24pt;
+      font-size: 26pt;
       font-weight: 800;
       color: #1e3a8a;
-      margin-bottom: 12px;
-      letter-spacing: -0.3px;
+      margin-bottom: 14px;
+      letter-spacing: -0.4px;
     }
 
     .contact-container {
       display: flex;
       justify-content: space-between;
-      margin-bottom: 10px;
+      margin-bottom: 18px;
       font-size: 9.5pt;
     }
 
     .contact-col-left {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 4px;
     }
 
     .contact-col-right {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 4px;
       text-align: left;
     }
 
@@ -72,7 +85,7 @@
 
     /* Section Heading */
     .section-block {
-      margin-top: 10px;
+      margin-top: 16px;
     }
 
     .section-title {
@@ -81,20 +94,20 @@
       color: #1e3a8a;
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      margin-bottom: 2px;
+      margin-bottom: 3px;
     }
 
     .section-divider {
       height: 1px;
       background-color: #334155;
       width: 100%;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     /* Skills */
     .skill-row {
       display: flex;
-      margin-bottom: 3.5px;
+      margin-bottom: 5px;
       font-size: 9.5pt;
     }
 
@@ -110,7 +123,7 @@
 
     /* Projects */
     .project-block {
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .project-title {
@@ -122,13 +135,13 @@
 
     .bullet-list {
       list-style-type: disc;
-      padding-left: 20px;
+      padding-left: 22px;
     }
 
     .bullet-list li {
-      margin-bottom: 3.5px;
+      margin-bottom: 4px;
       font-size: 9pt;
-      line-height: 1.35;
+      line-height: 1.4;
       color: #1e293b;
     }
 
@@ -140,7 +153,7 @@
     }
 
     .cert-table tr td {
-      padding: 3px 0;
+      padding: 4px 0;
     }
 
     .cert-left {
@@ -157,14 +170,8 @@
 
     /* Education */
     .edu-entry {
-      margin-bottom: 10px;
+      margin-bottom: 18px;
       position: relative;
-    }
-
-    .edu-entry.bordered {
-      border-left: 1.5px solid #991b1b;
-      padding-left: 8px;
-      margin-left: -9.5px;
     }
 
     .edu-row-top {
@@ -172,6 +179,7 @@
       justify-content: space-between;
       align-items: baseline;
       font-size: 9.5pt;
+      margin-bottom: 2px;
     }
 
     .edu-row-sub {
@@ -184,11 +192,7 @@
     .inst-name {
       font-weight: 700;
       color: #0f172a;
-    }
-
-    .inst-name-highlight {
-      font-weight: 700;
-      color: #991b1b;
+      font-size: 10pt;
     }
 
     .inst-loc {
@@ -209,168 +213,178 @@
 
     .edu-major {
       font-weight: 700;
-      color: #991b1b;
+      color: #1e3a8a;
       font-size: 9.5pt;
-      margin-top: 1px;
+      margin-top: 2px;
     }
 
     .edu-score {
       font-weight: 700;
       color: #0f172a;
       font-size: 9.5pt;
-      margin-top: 1px;
+      margin-top: 2px;
     }
   </style>
 </head>
 <body>
 
-  <!-- Header -->
-  <header>
-    <h1 class="header-title">Mohit Gehlot</h1>
-    
-    <div class="contact-container">
-      <div class="contact-col-left">
-        <div class="contact-item">
-          <span class="contact-label">LinkedIn:</span>
-          <a href="https://www.linkedin.com/feed/" target="_blank">(18) Mohit Gehlot | LinkedIn</a>
+  <!-- ==================== PAGE 1 ==================== -->
+  <div class="page">
+    <!-- Header -->
+    <header>
+      <h1 class="header-title">Mohit Gehlot</h1>
+      
+      <div class="contact-container">
+        <div class="contact-col-left">
+          <div class="contact-item">
+            <span class="contact-label">LinkedIn:</span>
+            <a href="https://www.linkedin.com/feed/" target="_blank">Mohit Gehlot | LinkedIn</a>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">GitHub:</span>
+            <a href="https://github.com/mgMohitgehlot" target="_blank">mgMohitgehlot (Mohit Gehlot)</a>
+          </div>
         </div>
-        <div class="contact-item">
-          <span class="contact-label">Github :</span>
-          <a href="https://github.com/mgMohitgehlot" target="_blank">mgMohitgehlot (Mohit Gehlot)</a>
-        </div>
-        <div class="contact-item">
-          <span class="contact-label">Hacker Rank :</span>
-          <a href="https://www.hackerrank.com/profile/mggehlot2004" target="_blank">Mohit Gehlot - mggehlot2004 | HackerRank</a>
-        </div>
-      </div>
 
-      <div class="contact-col-right">
-        <div class="contact-item">
-          <span class="contact-label">Email:</span>
-          <a href="mailto:mggehlot2004@gmail.com">mggehlot2004@gmail.com</a>
-        </div>
-        <div class="contact-item">
-          <span class="contact-label">Mobile:</span>
-          <a href="tel:+917878316493">+917878316493</a>
+        <div class="contact-col-right">
+          <div class="contact-item">
+            <span class="contact-label">Email:</span>
+            <a href="mailto:mggehlot2004@gmail.com">mggehlot2004@gmail.com</a>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">Mobile:</span>
+            <a href="tel:+917878316493">+91-7878316493</a>
+          </div>
         </div>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <!-- SKILLS -->
-  <section class="section-block">
-    <div class="section-title">SKILLS</div>
-    <div class="section-divider"></div>
-    <div class="skill-row">
-      <span class="skill-label">Languages:</span>
-      <span class="skill-value">Python ,C , C++, SQL</span>
-    </div>
-    <div class="skill-row">
-      <span class="skill-label">Web Technologies:</span>
-      <span class="skill-value">HTML and CSS</span>
-    </div>
-    <div class="skill-row">
-      <span class="skill-label">Tools/Platforms:</span>
-      <span class="skill-value">Visual Studio code, Figma, GitHub , Antigravity</span>
-    </div>
-    <div class="skill-row">
-      <span class="skill-label">Soft Skills:</span>
-      <span class="skill-value">Problem-Solving, Team Player, Adaptability</span>
-    </div>
-  </section>
-
-  <!-- PROJECTS -->
-  <section class="section-block">
-    <div class="section-title">PROJECTS</div>
-    <div class="section-divider"></div>
-
-    <div class="project-block">
-      <div class="project-title">“IoT Accident Detection &amp; Driver Safety System with GPS–GSM Alerts and Multi-Sensor Monitoring.”</div>
-      <ul class="bullet-list">
-        <li>Developed an IoT-based Accident Detection and Driver Safety System using Arduino UNO R4, GPS, GSM ,Ultrasonic, IR, and MQ-3 alcohol sensors.</li>
-        <li>Implemented automatic accident alert functionality that sends real-time GPS location to registered mobile numbers through GSM communication</li>
-        <li>Designed multi-sensor monitoring for obstacle detection, drowsiness detection, and alcohol sensing with priority-based alert handling and buzzer notifications.</li>
-        <li>Integrated dual-microcontroller communication (UNO R4 → Arduino Nano) to ensure stable GSM messaging and optimized system performance.</li>
-      </ul>
-    </div>
-
-    <div class="project-block" style="margin-bottom: 4px;">
-      <div class="project-title" style="color: #0f172a;">“Make KBC Game using C”</div>
-      <ul class="bullet-list">
-        <li>Develop KBC like Question and in the Form of MCQ</li>
-        <li>In this also have scores point</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- CERTIFICATES -->
-  <section class="section-block">
-    <div class="section-title">CERTIFICATES</div>
-    <div class="section-divider"></div>
-    <table class="cert-table">
-      <tr>
-        <td class="cert-left">Personal Productivity, Time Management and Prioritization| Coursera</td>
-        <td class="cert-right">Aug’ 25</td>
-      </tr>
-      <tr>
-        <td class="cert-left">Budling Positive Attitude| Tech Veda</td>
-        <td class="cert-right">Aug’25</td>
-      </tr>
-      <tr>
-        <td class="cert-left">Cyber Security |Infosys</td>
-        <td class="cert-right">March’26</td>
-      </tr>
-      <tr>
-        <td class="cert-left">Computer Programming |NeoColab</td>
-        <td class="cert-right">May’26</td>
-      </tr>
-    </table>
-  </section>
-
-  <!-- EDUCATION -->
-  <section class="section-block">
-    <div class="section-title">EDUCATION</div>
-    <div class="section-divider"></div>
-
-    <!-- College -->
-    <div class="edu-entry">
-      <div class="edu-row-top">
-        <span class="inst-name">Lovely Professional University</span>
-        <span class="inst-loc">Phagwara, Punjab</span>
+    <!-- SKILLS -->
+    <section class="section-block">
+      <div class="section-title">SKILLS</div>
+      <div class="section-divider"></div>
+      <div class="skill-row">
+        <span class="skill-label">• Languages:</span>
+        <span class="skill-value">C, C++, Python JavaScript</span>
       </div>
-      <div class="edu-row-sub">
-        <span class="edu-degree">Bachelor of Technology</span>
-        <span class="edu-date">Aug’ 25 – Present</span>
+      <div class="skill-row">
+        <span class="skill-label">• Web Technology:</span>
+        <span class="skill-value">HTML, CSS</span>
       </div>
-      <div class="edu-major">Computer Science and Engineering (AI/ML)</div>
-    </div>
+      <div class="skill-row">
+        <span class="skill-label">• Tools/Platforms:</span>
+        <span class="skill-value">Wireshark, Git, GitHub, Linux</span>
+      </div>
+      <div class="skill-row">
+        <span class="skill-label">• CS Fundamentals:</span>
+        <span class="skill-value">DSA, OOPS, Computer Networks</span>
+      </div>
+      <div class="skill-row">
+        <span class="skill-label">• Soft Skills:</span>
+        <span class="skill-value">Problem-Solving, Critical Thinking, Communication, Collaboration, Time Management</span>
+      </div>
+    </section>
 
-    <!-- Intermediate -->
-    <div class="edu-entry bordered">
-      <div class="edu-row-top">
-        <span class="inst-name-highlight">I.P.S.Indigo public Sr. Sec. School</span>
-        <span class="inst-loc">Jodhpur, Rajasthan</span>
-      </div>
-      <div class="edu-row-sub">
-        <span class="edu-degree">Intermediate</span>
-        <span class="edu-date">July’ 22– April’ 23</span>
-      </div>
-      <div class="edu-score">Percentage: 85 %</div>
-    </div>
+    <!-- PROJECTS -->
+    <section class="section-block">
+      <div class="section-title">PROJECTS</div>
+      <div class="section-divider"></div>
 
-    <!-- Matriculation -->
-    <div class="edu-entry bordered">
-      <div class="edu-row-top">
-        <span class="inst-name-highlight">Indigo public Sr. Sec. School</span>
-        <span class="inst-loc">Jodhpur, Rajasthan</span>
+      <div class="project-block">
+        <div class="project-title">“IoT Accident Detection &amp; Driver Safety System with GPS–GSM Alerts and Multi-Sensor Monitoring.”</div>
+        <ul class="bullet-list">
+          <li>Developed an IoT-based Accident Detection and Driver Safety System using Arduino UNO R4, GPS, GSM ,Ultrasonic, IR, and MQ-3 alcohol sensors.</li>
+          <li>Implemented automatic accident alert functionality that sends real-time GPS location to registered mobile numbers through GSM communication</li>
+          <li>Designed multi-sensor monitoring for obstacle detection, drowsiness detection, and alcohol sensing with priority based alert handling and buzzer notifications.</li>
+          <li>Integrated dual-microcontroller communication (UNO R4 → Arduino Nano) to ensure stable GSM messaging and optimized system performance.</li>
+        </ul>
       </div>
-      <div class="edu-row-sub">
-        <span class="edu-degree">Matriculation</span>
-        <span class="edu-date">July’ 24 – April’ 25</span>
+
+      <div class="project-block">
+        <div class="project-title" style="color: #0f172a;">“Make KBC Game using C”</div>
+        <ul class="bullet-list">
+          <li>Develop KBC like Question and in the Form of MCQ</li>
+          <li>In this also have scores point</li>
+        </ul>
       </div>
-      <div class="edu-score">PCM; Percentage: 77%</div>
-    </div>
-  </section>
+    </section>
+
+    <!-- CERTIFICATES -->
+    <section class="section-block">
+      <div class="section-title">CERTIFICATES</div>
+      <div class="section-divider"></div>
+      <table class="cert-table">
+        <tr>
+          <td class="cert-left">Personal Productivity, Time Management and Prioritization| Coursera</td>
+          <td class="cert-right">Aug’25</td>
+        </tr>
+        <tr>
+          <td class="cert-left">Budling Positive Attitude| Tech Veda</td>
+          <td class="cert-right">Aug’25</td>
+        </tr>
+        <tr>
+          <td class="cert-left">Cyber Security |Infosys</td>
+          <td class="cert-right">Sep’25</td>
+        </tr>
+        <tr>
+          <td class="cert-left">Basic Python |Infosys</td>
+          <td class="cert-right">Nov’25</td>
+        </tr>
+        <tr>
+          <td class="cert-left">Computer Programming |NeoColab</td>
+          <td class="cert-right">May’26</td>
+        </tr>
+      </table>
+    </section>
+  </div>
+
+  <!-- ==================== PAGE 2 ==================== -->
+  <div class="page page-break">
+    <!-- EDUCATION -->
+    <section class="section-block" style="margin-top: 0;">
+      <div class="section-title">EDUCATION</div>
+      <div class="section-divider"></div>
+
+      <!-- College -->
+      <div class="edu-entry">
+        <div class="edu-row-top">
+          <span class="inst-name">Lovely Professional University</span>
+          <span class="inst-loc">Jalandhar, Punjab</span>
+        </div>
+        <div class="edu-row-sub">
+          <span class="edu-degree">Bachelor of Technology</span>
+          <span class="edu-date">Aug’25 - Present</span>
+        </div>
+        <div class="edu-major">Computer Science and Engineering (AI/ML)</div>
+      </div>
+
+      <!-- Intermediate -->
+      <div class="edu-entry">
+        <div class="edu-row-top">
+          <span class="inst-name">Indigo Public Sr.Sec. School</span>
+          <span class="inst-loc">Jodhpur , Rajasthan</span>
+        </div>
+        <div class="edu-row-sub">
+          <span class="edu-degree">Intermediate</span>
+          <span class="edu-date">July ’ 2022 – April ’ 2023</span>
+        </div>
+        <div class="edu-score">Percentage: 85 %</div>
+      </div>
+
+      <!-- Matriculation -->
+      <div class="edu-entry">
+        <div class="edu-row-top">
+          <span class="inst-name">Indigo public Sr. Sec. School</span>
+          <span class="inst-loc">Jodhpur , Rajasthan</span>
+        </div>
+        <div class="edu-row-sub">
+          <span class="edu-degree">Matriculation</span>
+          <span class="edu-date">July ’ 2024 - April ’ 2025</span>
+        </div>
+        <div class="edu-score">PCM; Percentage: 77%</div>
+      </div>
+    </section>
+  </div>
 
 </body>
 </html>

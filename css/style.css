@@ -535,35 +535,59 @@ html.light footer {
 }
 
 /* ==========================================================================
-   Curriculum Vitae (CV) Modal & Paper Layout Styles
+   Curriculum Vitae (CV) Modal & Paper Sheet Layout Styles
    ========================================================================== */
-.cv-paper-dark {
-  background-color: #11141b;
-  color: #e1e2ec;
-  border-color: rgba(173, 198, 255, 0.2);
-}
-
-.cv-paper-light {
+.cv-paper-sheet,
+.cv-paper-light,
+#cv-document-container {
   background-color: #ffffff !important;
   color: #0f172a !important;
-  border-color: #e2e8f0 !important;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08) !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.18), 0 0 0 1px rgba(0, 0, 0, 0.05) !important;
 }
 
-.cv-paper-light h1,
-.cv-paper-light h2,
-.cv-paper-light h3,
-.cv-paper-light h4 {
+#cv-document-container h1,
+#cv-document-container h2,
+#cv-document-container h3,
+#cv-document-container h4 {
   color: #0f172a !important;
 }
 
-.cv-paper-light a {
-  color: #2563eb !important;
+#cv-document-container a {
+  color: #1d4ed8 !important;
 }
 
-.cv-paper-light span.font-semibold,
-.cv-paper-light span.font-bold {
+#cv-document-container a:hover {
+  color: #1e40af !important;
+  text-decoration: underline !important;
+}
+
+#cv-document-container span.font-semibold,
+#cv-document-container span.font-bold {
   color: #0f172a !important;
+}
+
+#cv-document-container p,
+#cv-document-container li,
+#cv-document-container span {
+  color: #334155;
+}
+
+#cv-document-container .cv-section-title {
+  color: #0f172a !important;
+  border-bottom: 1.5px solid #e2e8f0 !important;
+}
+
+#cv-document-container .cv-project-title {
+  color: #1e3a8a !important;
+}
+
+#cv-document-container .cv-highlight {
+  color: #1d4ed8 !important;
+}
+
+#cv-document-container .cv-date {
+  color: #475569 !important;
 }
 
 /* Print Optimization for CV */

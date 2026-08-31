@@ -696,8 +696,6 @@ function closePhoneModal() {
 // Curriculum Vitae (CV) Modal System
 // ==========================================
 
-let cvPaperMode = false;
-
 function openCvModal(e) {
   if (e && e.preventDefault) e.preventDefault();
 
@@ -716,7 +714,10 @@ function openCvModal(e) {
           <span class="material-symbols-outlined text-xl">description</span>
         </div>
         <div>
-          <h3 class="text-lg md:text-xl font-bold font-headline-md text-on-surface">Curriculum Vitae</h3>
+          <div class="flex items-center gap-2">
+            <h3 class="text-lg md:text-xl font-bold font-headline-md text-on-surface">Curriculum Vitae</h3>
+            <span class="px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/30 text-[10px] font-label-sm font-semibold uppercase tracking-wider">Paper Sheet</span>
+          </div>
           <p class="text-xs font-label-sm text-outline uppercase tracking-wider">Mohit Gehlot • CSE (AI/ML)</p>
         </div>
       </div>
@@ -735,96 +736,97 @@ function openCvModal(e) {
         <button onclick="copyCvPlainText()" class="px-3 py-2 rounded-lg bg-surface-container text-on-surface hover:text-primary hover:bg-surface-container-high border border-outline-variant/30 text-xs font-label-sm font-semibold transition-all flex items-center gap-1.5" title="Copy ATS Plain Text">
           <span class="material-symbols-outlined text-sm">content_copy</span> Copy Text
         </button>
-        <button onclick="toggleCvPaperMode()" id="cv-paper-mode-btn" class="px-3 py-2 rounded-lg bg-surface-container text-on-surface hover:text-primary hover:bg-surface-container-high border border-outline-variant/30 text-xs font-label-sm font-semibold transition-all flex items-center gap-1.5" title="Toggle Clean Paper / Obsidian Dark Theme">
-          <span class="material-symbols-outlined text-sm">palette</span> <span id="cv-theme-mode-text">${cvPaperMode ? 'Dark Theme' : 'Paper Sheet'}</span>
-        </button>
       </div>
     </div>
 
-    <!-- CV Paper Document Container -->
-    <div id="cv-document-container" class="${cvPaperMode ? 'cv-paper-light' : 'cv-paper-dark'} p-6 sm:p-10 rounded-2xl border border-outline-variant/30 transition-all shadow-xl space-y-6">
+    <!-- Authentic White Paper Sheet Document Container -->
+    <div id="cv-document-container" class="cv-paper-sheet bg-white text-slate-900 p-6 sm:p-10 rounded-2xl border border-slate-200 shadow-2xl space-y-6">
       
       <!-- 1. CV Header -->
-      <div class="border-b-2 border-primary/40 pb-5">
-        <h1 class="text-3xl sm:text-4xl font-bold font-headline-md tracking-tight ${cvPaperMode ? 'text-slate-900' : 'text-primary glow-text'}">
+      <div class="border-b-2 border-slate-200 pb-5">
+        <h1 class="text-3xl sm:text-4xl font-bold font-headline-md tracking-tight text-slate-900">
           ${cv.name}
         </h1>
 
-        <!-- Contact Links Grid -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-2 gap-x-4 mt-3 text-xs sm:text-sm font-body-md ${cvPaperMode ? 'text-slate-700' : 'text-on-surface-variant'}">
-          <div class="flex items-center gap-2">
-            <span class="font-semibold ${cvPaperMode ? 'text-slate-900' : 'text-on-surface'}">LinkedIn:</span>
-            <a href="${cv.linkedin.url}" target="_blank" class="text-primary hover:underline truncate">${cv.linkedin.text}</a>
+        <!-- Contact Links Grid (2-column layout matching new CV) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-2 gap-x-6 mt-3 text-xs sm:text-sm font-body-md text-slate-700">
+          <div class="space-y-1.5">
+            <div class="flex items-center gap-2">
+              <span class="font-semibold text-slate-900">LinkedIn:</span>
+              <a href="${cv.linkedin.url}" target="_blank" class="text-blue-700 hover:text-blue-900 hover:underline truncate">${cv.linkedin.text}</a>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="font-semibold text-slate-900">GitHub:</span>
+              <a href="${cv.github.url}" target="_blank" class="text-blue-700 hover:text-blue-900 hover:underline truncate">${cv.github.text}</a>
+            </div>
           </div>
-          <div class="flex items-center gap-2">
-            <span class="font-semibold ${cvPaperMode ? 'text-slate-900' : 'text-on-surface'}">Email:</span>
-            <a href="mailto:${cv.email}" onclick="openEmailModal(event)" class="text-primary hover:underline truncate">${cv.email}</a>
-          </div>
-          <div class="flex items-center gap-2">
-            <span class="font-semibold ${cvPaperMode ? 'text-slate-900' : 'text-on-surface'}">Github:</span>
-            <a href="${cv.github.url}" target="_blank" class="text-primary hover:underline truncate">${cv.github.text}</a>
-          </div>
-          <div class="flex items-center gap-2">
-            <span class="font-semibold ${cvPaperMode ? 'text-slate-900' : 'text-on-surface'}">Mobile:</span>
-            <a href="tel:${cv.phone}" onclick="openPhoneModal(event)" class="text-primary hover:underline">${cv.phone}</a>
-          </div>
-          <div class="sm:col-span-2 flex items-center gap-2">
-            <span class="font-semibold ${cvPaperMode ? 'text-slate-900' : 'text-on-surface'}">Hacker Rank:</span>
-            <a href="${cv.hackerrank.url}" target="_blank" class="text-primary hover:underline truncate">${cv.hackerrank.text}</a>
+          <div class="space-y-1.5 sm:text-left">
+            <div class="flex items-center gap-2">
+              <span class="font-semibold text-slate-900">Email:</span>
+              <a href="mailto:${cv.email}" onclick="openEmailModal(event)" class="text-blue-700 hover:text-blue-900 hover:underline truncate">${cv.email}</a>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="font-semibold text-slate-900">Mobile:</span>
+              <a href="tel:${cv.phone}" onclick="openPhoneModal(event)" class="text-blue-700 hover:text-blue-900 hover:underline">${cv.phone}</a>
+            </div>
           </div>
         </div>
       </div>
 
       <!-- 2. SKILLS Section -->
       <div>
-        <div class="flex items-center gap-2 border-b border-outline-variant/30 pb-1.5 mb-3">
-          <span class="material-symbols-outlined text-primary text-lg">code</span>
-          <h2 class="text-base sm:text-lg font-bold font-headline-md uppercase tracking-wider ${cvPaperMode ? 'text-slate-900' : 'text-on-surface'}">Skills</h2>
+        <div class="flex items-center gap-2 border-b border-slate-200 pb-1.5 mb-3">
+          <span class="material-symbols-outlined text-blue-700 text-lg">code</span>
+          <h2 class="text-base sm:text-lg font-bold font-headline-md uppercase tracking-wider text-slate-900">Skills</h2>
         </div>
-        <div class="space-y-2 text-xs sm:text-sm font-body-md ${cvPaperMode ? 'text-slate-800' : 'text-on-surface-variant'}">
+        <div class="space-y-2 text-xs sm:text-sm font-body-md text-slate-800">
           <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2">
-            <span class="font-bold sm:min-w-[140px] ${cvPaperMode ? 'text-slate-900' : 'text-on-surface'}">Languages:</span>
-            <span class="font-mono text-xs sm:text-sm ${cvPaperMode ? 'text-blue-800' : 'text-primary'}">${cv.skills.languages}</span>
+            <span class="font-bold sm:min-w-[150px] text-slate-900">• Languages:</span>
+            <span class="font-mono text-xs sm:text-sm text-blue-800 font-semibold">${cv.skills.languages}</span>
           </div>
           <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2">
-            <span class="font-bold sm:min-w-[140px] ${cvPaperMode ? 'text-slate-900' : 'text-on-surface'}">Web Technologies:</span>
-            <span class="${cvPaperMode ? 'text-slate-800' : 'text-on-surface'}">${cv.skills.web}</span>
+            <span class="font-bold sm:min-w-[150px] text-slate-900">• Web Technology:</span>
+            <span class="text-slate-800">${cv.skills.web}</span>
           </div>
           <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2">
-            <span class="font-bold sm:min-w-[140px] ${cvPaperMode ? 'text-slate-900' : 'text-on-surface'}">Tools/Platforms:</span>
-            <span class="${cvPaperMode ? 'text-slate-800' : 'text-on-surface'}">${cv.skills.tools}</span>
+            <span class="font-bold sm:min-w-[150px] text-slate-900">• Tools/Platforms:</span>
+            <span class="text-slate-800">${cv.skills.tools}</span>
           </div>
           <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2">
-            <span class="font-bold sm:min-w-[140px] ${cvPaperMode ? 'text-slate-900' : 'text-on-surface'}">Soft Skills:</span>
-            <span class="${cvPaperMode ? 'text-slate-800' : 'text-on-surface'}">${cv.skills.soft}</span>
+            <span class="font-bold sm:min-w-[150px] text-slate-900">• CS Fundamentals:</span>
+            <span class="text-slate-800">${cv.skills.csFundamentals}</span>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2">
+            <span class="font-bold sm:min-w-[150px] text-slate-900">• Soft Skills:</span>
+            <span class="text-slate-800">${cv.skills.soft}</span>
           </div>
         </div>
       </div>
 
       <!-- 3. PROJECTS Section -->
       <div>
-        <div class="flex items-center gap-2 border-b border-outline-variant/30 pb-1.5 mb-3">
-          <span class="material-symbols-outlined text-primary text-lg">deployed_code</span>
-          <h2 class="text-base sm:text-lg font-bold font-headline-md uppercase tracking-wider ${cvPaperMode ? 'text-slate-900' : 'text-on-surface'}">Projects</h2>
+        <div class="flex items-center gap-2 border-b border-slate-200 pb-1.5 mb-3">
+          <span class="material-symbols-outlined text-blue-700 text-lg">deployed_code</span>
+          <h2 class="text-base sm:text-lg font-bold font-headline-md uppercase tracking-wider text-slate-900">Projects</h2>
         </div>
 
         <div class="space-y-5 text-xs sm:text-sm font-body-md">
           <!-- Project 1: IoT -->
           <div>
-            <h3 class="font-bold text-sm sm:text-base ${cvPaperMode ? 'text-blue-900' : 'text-primary'} mb-2">
+            <h3 class="font-bold text-sm sm:text-base text-blue-900 mb-2">
               ${cv.projects[0].title}
             </h3>
-            <ul class="space-y-1.5 pl-4 list-disc ${cvPaperMode ? 'text-slate-800' : 'text-on-surface-variant'} marker:text-primary">
+            <ul class="space-y-1.5 pl-4 list-disc text-slate-800 marker:text-blue-700 leading-relaxed">
               ${cv.projects[0].points.map(pt => `<li>${pt}</li>`).join("")}
             </ul>
           </div>
 
           <!-- Project 2: KBC -->
           <div>
-            <h3 class="font-bold text-sm sm:text-base ${cvPaperMode ? 'text-slate-900' : 'text-on-surface'} mb-2">
+            <h3 class="font-bold text-sm sm:text-base text-slate-900 mb-2">
               ${cv.projects[1].title}
             </h3>
-            <ul class="space-y-1.5 pl-4 list-disc ${cvPaperMode ? 'text-slate-800' : 'text-on-surface-variant'} marker:text-primary">
+            <ul class="space-y-1.5 pl-4 list-disc text-slate-800 marker:text-blue-700 leading-relaxed">
               ${cv.projects[1].points.map(pt => `<li>${pt}</li>`).join("")}
             </ul>
           </div>
@@ -833,18 +835,18 @@ function openCvModal(e) {
 
       <!-- 4. CERTIFICATES Section -->
       <div>
-        <div class="flex items-center gap-2 border-b border-outline-variant/30 pb-1.5 mb-3">
-          <span class="material-symbols-outlined text-primary text-lg">workspace_premium</span>
-          <h2 class="text-base sm:text-lg font-bold font-headline-md uppercase tracking-wider ${cvPaperMode ? 'text-slate-900' : 'text-on-surface'}">Certificates</h2>
+        <div class="flex items-center gap-2 border-b border-slate-200 pb-1.5 mb-3">
+          <span class="material-symbols-outlined text-blue-700 text-lg">workspace_premium</span>
+          <h2 class="text-base sm:text-lg font-bold font-headline-md uppercase tracking-wider text-slate-900">Certificates</h2>
         </div>
 
         <div class="space-y-2 text-xs sm:text-sm font-body-md">
           ${cv.certificates.map(cert => `
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between py-1 border-b border-outline-variant/10 gap-1">
-              <span class="${cvPaperMode ? 'text-slate-900 font-medium' : 'text-on-surface'}">
-                ${cert.name} | <span class="${cvPaperMode ? 'text-blue-800 font-semibold' : 'text-primary'}">${cert.issuer}</span>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between py-1 border-b border-slate-100 gap-1">
+              <span class="text-slate-900 font-medium">
+                ${cert.name}| <span class="text-blue-800 font-semibold">${cert.issuer}</span>
               </span>
-              <span class="text-xs font-mono font-semibold ${cvPaperMode ? 'text-slate-600' : 'text-outline'} sm:text-right">
+              <span class="text-xs font-mono font-semibold text-slate-600 sm:text-right">
                 ${cert.date}
               </span>
             </div>
@@ -854,47 +856,53 @@ function openCvModal(e) {
 
       <!-- 5. EDUCATION Section -->
       <div>
-        <div class="flex items-center gap-2 border-b border-outline-variant/30 pb-1.5 mb-3">
-          <span class="material-symbols-outlined text-primary text-lg">school</span>
-          <h2 class="text-base sm:text-lg font-bold font-headline-md uppercase tracking-wider ${cvPaperMode ? 'text-slate-900' : 'text-on-surface'}">Education</h2>
+        <div class="flex items-center gap-2 border-b border-slate-200 pb-1.5 mb-3">
+          <span class="material-symbols-outlined text-blue-700 text-lg">school</span>
+          <h2 class="text-base sm:text-lg font-bold font-headline-md uppercase tracking-wider text-slate-900">Education</h2>
         </div>
 
         <div class="space-y-4 text-xs sm:text-sm font-body-md">
           <!-- LPU B.Tech -->
           <div class="flex flex-col sm:flex-row justify-between gap-1">
             <div>
-              <div class="font-bold ${cvPaperMode ? 'text-slate-900' : 'text-on-surface'}">${cv.education[0].institution}</div>
-              <div class="${cvPaperMode ? 'text-slate-700' : 'text-on-surface-variant'}">${cv.education[0].degree}</div>
-              <div class="${cvPaperMode ? 'text-red-800 font-semibold' : 'text-rose-400 font-semibold'}">${cv.education[0].field}</div>
+              <div class="font-bold text-slate-900">${cv.education[0].institution}</div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-slate-700">${cv.education[0].degree}</span>
+                <span class="text-slate-500 text-xs">${cv.education[0].location}</span>
+              </div>
+              <div class="text-blue-800 font-semibold">${cv.education[0].field}</div>
             </div>
-            <div class="sm:text-right text-xs font-mono font-semibold ${cvPaperMode ? 'text-slate-600' : 'text-outline'}">
-              <div>${cv.education[0].location}</div>
+            <div class="sm:text-right text-xs font-mono font-semibold text-slate-600">
               <div>${cv.education[0].duration}</div>
             </div>
           </div>
 
           <!-- School Intermediate -->
-          <div class="flex flex-col sm:flex-row justify-between gap-1 pt-2 border-t border-outline-variant/10 border-l-2 border-red-700 pl-3">
+          <div class="flex flex-col sm:flex-row justify-between gap-1 pt-2 border-t border-slate-100 pl-1">
             <div>
-              <div class="font-bold ${cvPaperMode ? 'text-red-800' : 'text-rose-400'}">${cv.education[1].institution}</div>
-              <div class="${cvPaperMode ? 'text-slate-700' : 'text-on-surface-variant'}">${cv.education[1].degree}</div>
-              <div class="font-bold ${cvPaperMode ? 'text-slate-900' : 'text-on-surface'}">Percentage: ${cv.education[1].percentage}</div>
+              <div class="font-bold text-slate-900">${cv.education[1].institution}</div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-slate-700">${cv.education[1].degree}</span>
+                <span class="text-slate-500 text-xs">${cv.education[1].location}</span>
+              </div>
+              <div class="font-bold text-slate-900">Percentage: ${cv.education[1].percentage}</div>
             </div>
-            <div class="sm:text-right text-xs font-mono font-semibold ${cvPaperMode ? 'text-slate-600' : 'text-outline'}">
-              <div>${cv.education[1].location}</div>
+            <div class="sm:text-right text-xs font-mono font-semibold text-slate-600">
               <div>${cv.education[1].duration}</div>
             </div>
           </div>
 
           <!-- School Matriculation -->
-          <div class="flex flex-col sm:flex-row justify-between gap-1 pt-2 border-t border-outline-variant/10 border-l-2 border-red-700 pl-3">
+          <div class="flex flex-col sm:flex-row justify-between gap-1 pt-2 border-t border-slate-100 pl-1">
             <div>
-              <div class="font-bold ${cvPaperMode ? 'text-red-800' : 'text-rose-400'}">${cv.education[2].institution}</div>
-              <div class="${cvPaperMode ? 'text-slate-700' : 'text-on-surface-variant'}">${cv.education[2].degree}</div>
-              <div class="font-bold ${cvPaperMode ? 'text-slate-900' : 'text-on-surface'}">${cv.education[2].field}; Percentage: ${cv.education[2].percentage}</div>
+              <div class="font-bold text-slate-900">${cv.education[2].institution}</div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-slate-700">${cv.education[2].degree}</span>
+                <span class="text-slate-500 text-xs">${cv.education[2].location}</span>
+              </div>
+              <div class="font-bold text-slate-900">${cv.education[2].field}; Percentage: ${cv.education[2].percentage}</div>
             </div>
-            <div class="sm:text-right text-xs font-mono font-semibold ${cvPaperMode ? 'text-slate-600' : 'text-outline'}">
-              <div>${cv.education[2].location}</div>
+            <div class="sm:text-right text-xs font-mono font-semibold text-slate-600">
               <div>${cv.education[2].duration}</div>
             </div>
           </div>
@@ -915,7 +923,7 @@ function openCvModal(e) {
         <button onclick="printCv()" class="px-4 py-2 rounded-lg bg-primary text-on-primary hover:bg-primary-bright text-xs font-label-sm font-semibold transition-all flex items-center gap-1.5 shadow-[0_0_12px_rgba(173,198,255,0.25)]">
           <span class="material-symbols-outlined text-sm">print</span> Print / Save
         </button>
-        <button onclick="closeCvModal()" class="px-4 py-2 rounded-lg bg-surface-container border border-outline-variant/30 text-on-surface hover:bg-surface-container-high text-xs font-label-sm transition-all">
+        <button onclick="closeCvModal()" class="px-4 py-2 rounded-lg bg-surface-container border border-outline-variant/30 text-on-surface hover:bg-surface-container-high text-xs font-label-sm transition-all cursor-pointer">
           Close
         </button>
       </div>
@@ -937,29 +945,6 @@ function closeCvModal() {
   }, 300);
 }
 
-function toggleCvPaperMode() {
-  cvPaperMode = !cvPaperMode;
-  const container = document.getElementById("cv-document-container");
-  const modeText = document.getElementById("cv-theme-mode-text");
-  
-  if (container) {
-    if (cvPaperMode) {
-      container.classList.remove("cv-paper-dark");
-      container.classList.add("cv-paper-light");
-    } else {
-      container.classList.remove("cv-paper-light");
-      container.classList.add("cv-paper-dark");
-    }
-  }
-  
-  if (modeText) {
-    modeText.textContent = cvPaperMode ? 'Dark Theme' : 'Paper Sheet';
-  }
-  
-  // Re-render CV modal to update text colors properly
-  openCvModal();
-}
-
 function printCv() {
   window.print();
 }
@@ -970,15 +955,15 @@ function copyCvPlainText() {
 
   const plainText = `
 Mohit Gehlot
-LinkedIn: ${cv.linkedin.text} | Email: ${cv.email}
-Github : ${cv.github.text} | Mobile: ${cv.phone}
-Hacker Rank : ${cv.hackerrank.text}
+LinkedIn: ${cv.linkedin.text} Email: ${cv.email}
+GitHub: ${cv.github.text} Mobile: ${cv.phone}
 
 SKILLS
-Languages: ${cv.skills.languages}
-Web Technologies: ${cv.skills.web}
-Tools/Platforms: ${cv.skills.tools}
-Soft Skills: ${cv.skills.soft}
+• Languages: ${cv.skills.languages}
+• Web Technology: ${cv.skills.web}
+• Tools/Platforms: ${cv.skills.tools}
+• CS Fundamentals: ${cv.skills.csFundamentals}
+• Soft Skills: ${cv.skills.soft}
 
 PROJECTS
 ${cv.projects[0].title}
@@ -988,20 +973,20 @@ ${cv.projects[1].title}
 ${cv.projects[1].points.map(p => `• ${p}`).join("\n")}
 
 CERTIFICATES
-${cv.certificates.map(c => `${c.name}| ${c.issuer} \t ${c.date}`).join("\n")}
+${cv.certificates.map(c => `${c.name}| ${c.issuer} ${c.date}`).join("\n")}
 
 EDUCATION
-${cv.education[0].institution} \t ${cv.education[0].location}
-${cv.education[0].degree} \t ${cv.education[0].duration}
-${cv.education[0].field}
+${cv.education[0].institution}
+${cv.education[0].degree} ${cv.education[0].location}
+${cv.education[0].field} ${cv.education[0].duration}
 
-${cv.education[1].institution} \t ${cv.education[1].location}
-${cv.education[1].degree} \t ${cv.education[1].duration}
-Percentage: ${cv.education[1].percentage}
+${cv.education[1].institution}
+${cv.education[1].degree} ${cv.education[1].location}
+Percentage: ${cv.education[1].percentage} ${cv.education[1].duration}
 
-${cv.education[2].institution} \t ${cv.education[2].location}
-${cv.education[2].degree} \t ${cv.education[2].duration}
-${cv.education[2].field}; Percentage: ${cv.education[2].percentage}
+${cv.education[2].institution}
+${cv.education[2].degree} ${cv.education[2].location}
+PCM; Percentage: ${cv.education[2].percentage} ${cv.education[2].duration}
 `.trim();
 
   copyToClipboard(plainText, "Full CV Plain Text");

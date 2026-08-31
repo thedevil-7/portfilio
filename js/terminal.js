@@ -133,9 +133,9 @@ class PortfolioTerminal {
 <div class="p-3 bg-surface-container-low/80 rounded border border-primary/30 text-xs font-mono space-y-2">
   <div class="text-primary font-bold text-sm">MOHIT GEHLOT - CV</div>
   <div>🎓 B.Tech CSE (AI/ML) @ Lovely Professional University</div>
-  <div>💻 Skills: Python, C, C++, SQL, HTML/CSS, VS Code, Figma, GitHub, Antigravity</div>
-  <div>🚀 Projects: IoT Accident Detection (Arduino UNO R4/Nano), KBC Game in C</div>
-  <div>📜 Certifications: Coursera, Tech Veda, Infosys Springboard, NeoColab</div>
+  <div>💻 Skills: C, C++, Python, JavaScript, HTML, CSS, Wireshark, Git, GitHub, Linux, DSA, OOPS, CN</div>
+  <div>🚀 Projects: IoT Accident Detection (Arduino UNO R4/Nano), Make KBC Game in C</div>
+  <div>📜 Certifications: Coursera, Tech Veda, Infosys (Cyber Security & Python), NeoColab</div>
   <div class="pt-1">
     <button onclick="openCvModal(event)" class="px-3 py-1 bg-primary text-on-primary rounded text-xs font-semibold hover:bg-primary-bright transition-all inline-flex items-center gap-1 cursor-pointer">
       <span class="material-symbols-outlined text-xs">open_in_new</span> Launch Interactive CV Viewer
@@ -215,8 +215,8 @@ class PortfolioTerminal {
           this.printLine(`
 <div class="p-3 bg-black/60 rounded border border-outline-variant/30 text-xs font-mono space-y-2">
   <div class="text-primary font-bold text-sm">RESUME: ${PORTFOLIO_DATA.profile.name.toUpperCase()}</div>
-  <div>EDUCATION: B.Tech CSE (AI/ML) @ Lovely Professional University (Aug' 25 - Present)</div>
-  <div>CORE SKILLS: Python, C, C++, SQL, HTML/CSS, VS Code, Figma, GitHub, Antigravity</div>
+  <div>EDUCATION: B.Tech CSE (AI/ML) @ Lovely Professional University (Aug'25 - Present)</div>
+  <div>CORE SKILLS: C, C++, Python, JavaScript, HTML, CSS, Wireshark, Git, GitHub, Linux, DSA, OOPS, CN</div>
   <div>FLAGSHIP: IoT Real-Time Accident Detection & Driver Safety System</div>
   <div>CONTACT: ${PORTFOLIO_DATA.profile.email} | ${PORTFOLIO_DATA.profile.phone}</div>
   <div class="pt-1"><span class="text-secondary cursor-pointer underline" onclick="openCvModal(event)">Click here to open visual CV</span></div>
